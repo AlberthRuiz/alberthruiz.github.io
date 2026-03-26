@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christiam Mendoza — QA Automation & Dev</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
   --ink:    #18170F;
@@ -17,20 +17,48 @@
   --green:  #1A5E3A;
   --green-l:#E4F2EA;
   --serif: 'Fraunces', Georgia, serif;
-  --sans:  'DM Sans', system-ui, sans-serif;
+  --sans:  'Inter', system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
 /* ── NAV ── */
 nav {
   position: sticky; top: 0; z-index: 100;
-  background: var(--paper); border-bottom: 1px solid var(--border);
+  background: rgba(247,245,239,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
   display: flex; justify-content: space-between; align-items: center;
   padding: 0 5vw; height: 56px;
 }
 .nav-name { font-family: var(--serif); font-size: 1rem; font-weight: 400; }
+.nav-links {
+  display: flex; align-items: center; gap: 1.8rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.82rem; font-weight: 500; color: var(--muted);
+  text-decoration: none; transition: color 0.18s; letter-spacing: 0.01em;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-right { display: flex; align-items: center; gap: 0.75rem; }
+.lang-toggle {
+  display: inline-flex; align-items: center;
+  background: var(--warm); border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden; padding: 2px;
+  cursor: pointer; user-select: none;
+}
+.lang-toggle button {
+  border: none; background: transparent; cursor: pointer;
+  padding: 0.3rem 0.65rem; font-size: 0.75rem; font-weight: 500;
+  font-family: var(--sans); color: var(--muted);
+  border-radius: 4px; transition: all 0.18s;
+  line-height: 1;
+}
+.lang-toggle button.active {
+  background: var(--blue); color: #fff;
+  box-shadow: 0 1px 3px rgba(28,63,124,0.25);
+}
+.lang-toggle button:hover:not(.active) { color: var(--ink); }
 .nav-cta {
   display: inline-flex; align-items: center;
   padding: 0.45rem 1.1rem; background: var(--blue); color: #fff;
@@ -38,6 +66,36 @@ nav {
   text-decoration: none; transition: background 0.18s;
 }
 .nav-cta:hover { background: #122d5a; }
+
+/* ── HAMBURGER ── */
+.nav-burger {
+  display: none; background: none; border: none; cursor: pointer;
+  width: 28px; height: 20px; position: relative; flex-shrink: 0;
+}
+.nav-burger span {
+  display: block; position: absolute; left: 0; width: 100%; height: 2px;
+  background: var(--ink); border-radius: 2px; transition: all 0.25s;
+}
+.nav-burger span:nth-child(1) { top: 0; }
+.nav-burger span:nth-child(2) { top: 9px; }
+.nav-burger span:nth-child(3) { top: 18px; }
+.nav-burger.open span:nth-child(1) { top: 9px; transform: rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; }
+.nav-burger.open span:nth-child(3) { top: 9px; transform: rotate(-45deg); }
+
+/* ── MOBILE NAV ── */
+.mobile-menu {
+  display: none; position: fixed; top: 56px; left: 0; right: 0; bottom: 0;
+  background: rgba(247,245,239,0.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  z-index: 99; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--serif); font-size: 1.6rem; font-weight: 300;
+  color: var(--ink); text-decoration: none; transition: color 0.18s;
+}
+.mobile-menu a:hover { color: var(--blue); }
 
 /* ── HERO ── */
 .hero {
@@ -208,6 +266,8 @@ footer {
 footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
 
 @media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-burger { display: block; }
   .svc-grid, .steps { grid-template-columns: 1fr; }
   .svc-card, .step { border-right: none; border-bottom: 1px solid var(--border); }
   .work-grid { grid-template-columns: 1fr; }
@@ -228,33 +288,55 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
 <!-- NAV -->
 <nav>
   <div class="nav-name">Christiam Mendoza</div>
-  <a href="mailto:christiam.alberth.ruiz@gmail.com" class="nav-cta">Hire me</a>
+  <ul class="nav-links">
+    <li><a href="#services" data-en="Services" data-es="Servicios">Services</a></li>
+    <li><a href="#projects" data-en="Projects" data-es="Proyectos">Projects</a></li>
+    <li><a href="#process" data-en="Process" data-es="Proceso">Process</a></li>
+    <li><a href="#stack" data-en="Stack" data-es="Stack">Stack</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-toggle" id="langToggle">
+      <button class="active" data-lang="en">EN</button>
+      <button data-lang="es">ES</button>
+    </div>
+    <a href="#contact" class="nav-cta" data-en="Hire me" data-es="Contratar">Hire me</a>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" data-en="Services" data-es="Servicios">Services</a>
+  <a href="#projects" data-en="Projects" data-es="Proyectos">Projects</a>
+  <a href="#process" data-en="Process" data-es="Proceso">Process</a>
+  <a href="#stack" data-en="Stack" data-es="Stack">Stack</a>
+  <a href="mailto:christiam.alberth.ruiz@gmail.com" data-en="Hire me" data-es="Contratar">Hire me</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg"></div>
-  <div class="hero-label">QA Automation <span>·</span> RPA <span>·</span> Dev <span>·</span> Lima, Peru</div>
-  <h1>I break things <em>on purpose</em><br>so your users don't.</h1>
-  <p class="hero-sub">
+  <div class="hero-label" data-en="QA Automation <span>·</span> RPA <span>·</span> Dev <span>·</span> Lima, Peru" data-es="QA Automation <span>·</span> RPA <span>·</span> Dev <span>·</span> Lima, Peru">QA Automation <span>·</span> RPA <span>·</span> Dev <span>·</span> Lima, Peru</div>
+  <h1 data-en="I break things <em>on purpose</em><br>so your users don't." data-es="Rompo cosas <em>a proposito</em><br>para que tus usuarios no lo hagan.">I break things <em>on purpose</em><br>so your users don't.</h1>
+  <p class="hero-sub" data-en="Senior QA Automation &amp; RPA Engineer with 10+ years automating tests, building bots, and shipping reliable software. Available for freelance projects — remote, worldwide." data-es="Ingeniero Senior en QA Automation y RPA con mas de 10 anos automatizando pruebas, creando bots y entregando software confiable. Disponible para proyectos freelance — remoto, mundial.">
     Senior QA Automation & RPA Engineer with 10+ years automating tests, building bots, and shipping reliable software. Available for freelance projects — remote, worldwide.
   </p>
   <div class="hero-actions">
-    <a href="mailto:christiam.alberth.ruiz@gmail.com" class="btn-main">Hire me for your project</a>
-    <a href="https://github.com/AlberthRuiz" target="_blank" class="btn-ghost">See my GitHub</a>
+    <a href="mailto:christiam.alberth.ruiz@gmail.com" class="btn-main" data-en="Hire me for your project" data-es="Contratar para tu proyecto">Hire me for your project</a>
+    <a href="https://github.com/AlberthRuiz" target="_blank" class="btn-ghost" data-en="See my GitHub" data-es="Ver mi GitHub">See my GitHub</a>
   </div>
   <div class="hero-stats">
     <div class="hstat">
       <div class="hstat-n">10+</div>
-      <div class="hstat-l">Years experience</div>
+      <div class="hstat-l" data-en="Years experience" data-es="Anos de experiencia">Years experience</div>
     </div>
     <div class="hstat">
       <div class="hstat-n">85%</div>
-      <div class="hstat-l">Test coverage reached</div>
+      <div class="hstat-l" data-en="Test coverage reached" data-es="Cobertura de tests alcanzada">Test coverage reached</div>
     </div>
     <div class="hstat">
       <div class="hstat-n">2K</div>
-      <div class="hstat-l">Manual hours/mo saved</div>
+      <div class="hstat-l" data-en="Manual hours/mo saved" data-es="Horas manuales/mes ahorradas">Manual hours/mo saved</div>
     </div>
   </div>
 </section>
@@ -262,14 +344,14 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
 <!-- SERVICES -->
 <section class="services" id="services">
   <div class="wrap">
-    <div class="sec-eyebrow">What I do</div>
-    <h2>Services</h2>
-    <p class="sec-desc">Whether you need test automation, a bot that handles repetitive work, or a developer who understands quality — I've got you covered.</p>
+    <div class="sec-eyebrow" data-en="What I do" data-es="Que hago">What I do</div>
+    <h2 data-en="Services" data-es="Servicios">Services</h2>
+    <p class="sec-desc" data-en="Whether you need test automation, a bot that handles repetitive work, or a developer who understands quality — I've got you covered." data-es="Ya sea que necesites automatizacion de pruebas, un bot para trabajo repetitivo, o un desarrollador que entiende la calidad — estoy listo.">Whether you need test automation, a bot that handles repetitive work, or a developer who understands quality — I've got you covered.</p>
     <div class="svc-grid">
       <div class="svc-card">
         <div class="svc-num">01</div>
-        <div class="svc-title">QA Automation</div>
-        <div class="svc-desc">End-to-end test frameworks for web, mobile, and APIs. CI/CD integration so every push is validated automatically.</div>
+        <div class="svc-title" data-en="QA Automation" data-es="QA Automation">QA Automation</div>
+        <div class="svc-desc" data-en="End-to-end test frameworks for web, mobile, and APIs. CI/CD integration so every push is validated automatically." data-es="Frameworks de pruebas end-to-end para web, mobile y APIs. Integracion CI/CD para que cada push se valide automaticamente.">End-to-end test frameworks for web, mobile, and APIs. CI/CD integration so every push is validated automatically.</div>
         <ul class="svc-list">
           <li>Selenium / Robot Framework / Playwright</li>
           <li>API testing with Postman & Python</li>
@@ -280,8 +362,8 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
       </div>
       <div class="svc-card">
         <div class="svc-num">02</div>
-        <div class="svc-title">Process Automation & Bots</div>
-        <div class="svc-desc">Automate the boring stuff. From data extraction and form filling to multi-system integrations and scheduled reports.</div>
+        <div class="svc-title" data-en="Process Automation &amp; Bots" data-es="Automatizacion de Procesos &amp; Bots">Process Automation & Bots</div>
+        <div class="svc-desc" data-en="Automate the boring stuff. From data extraction and form filling to multi-system integrations and scheduled reports." data-es="Automatiza lo tedioso. Desde extraccion de datos y llenado de formularios hasta integraciones multi-sistema y reportes programados.">Automate the boring stuff. From data extraction and form filling to multi-system integrations and scheduled reports.</div>
         <ul class="svc-list">
           <li>Web scraping & data extraction</li>
           <li>Desktop process automation (C#, Python)</li>
@@ -292,8 +374,8 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
       </div>
       <div class="svc-card">
         <div class="svc-num">03</div>
-        <div class="svc-title">Development</div>
-        <div class="svc-desc">Full-stack capable. I can build the tool, then make sure it works. Web apps, APIs, mobile apps, and internal dashboards.</div>
+        <div class="svc-title" data-en="Development" data-es="Desarrollo">Development</div>
+        <div class="svc-desc" data-en="Full-stack capable. I can build the tool, then make sure it works. Web apps, APIs, mobile apps, and internal dashboards." data-es="Full-stack. Puedo construir la herramienta y asegurarme de que funcione. Web apps, APIs, apps moviles y dashboards internos.">Full-stack capable. I can build the tool, then make sure it works. Web apps, APIs, mobile apps, and internal dashboards.</div>
         <ul class="svc-list">
           <li>Python / C# backend scripts & APIs</li>
           <li>Flutter / Dart mobile apps</li>
@@ -309,9 +391,9 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
 <!-- WORK / PROJECTS -->
 <section id="projects">
   <div class="wrap">
-    <div class="sec-eyebrow">Code samples</div>
-    <h2>Projects on GitHub</h2>
-    <p class="sec-desc">Real code I've written. Open source, verifiable, with documentation.</p>
+    <div class="sec-eyebrow" data-en="Code samples" data-es="Codigo">Code samples</div>
+    <h2 data-en="Projects on GitHub" data-es="Proyectos en GitHub">Projects on GitHub</h2>
+    <p class="sec-desc" data-en="Real code I've written. Open source, verifiable, with documentation." data-es="Codigo real que he escrito. Open source, verificable, con documentacion.">Real code I've written. Open source, verifiable, with documentation.</p>
     <div class="work-grid">
 
       <div class="work-card">
@@ -327,7 +409,7 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
           <span class="pill">Page Object</span>
           <span class="pill">Faker</span>
         </div>
-        <a href="https://github.com/AlberthRuiz/AutmationChallenge" target="_blank" class="wc-link">View on GitHub</a>
+        <a href="https://github.com/AlberthRuiz/AutmationChallenge" target="_blank" class="wc-link" data-en="View on GitHub" data-es="Ver en GitHub">View on GitHub</a>
       </div>
 
       <div class="work-card">
@@ -342,7 +424,7 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
           <span class="pill">XML config</span>
           <span class="pill">Process automation</span>
         </div>
-        <a href="https://github.com/AlberthRuiz/miscs" target="_blank" class="wc-link">View on GitHub</a>
+        <a href="https://github.com/AlberthRuiz/miscs" target="_blank" class="wc-link" data-en="View on GitHub" data-es="Ver en GitHub">View on GitHub</a>
       </div>
 
       <div class="work-card">
@@ -356,7 +438,7 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
           <span class="pill">JavaScript</span>
           <span class="pill">Web app</span>
         </div>
-        <a href="https://github.com/AlberthRuiz/savemoney_app" target="_blank" class="wc-link">View on GitHub</a>
+        <a href="https://github.com/AlberthRuiz/savemoney_app" target="_blank" class="wc-link" data-en="View on GitHub" data-es="Ver en GitHub">View on GitHub</a>
       </div>
 
       <div class="work-card">
@@ -371,7 +453,7 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
           <span class="pill">Mobile</span>
           <span class="pill">Cross-platform</span>
         </div>
-        <a href="https://github.com/AlberthRuiz/flutter_diceapp" target="_blank" class="wc-link">View on GitHub</a>
+        <a href="https://github.com/AlberthRuiz/flutter_diceapp" target="_blank" class="wc-link" data-en="View on GitHub" data-es="Ver en GitHub">View on GitHub</a>
       </div>
 
     </div>
@@ -381,29 +463,29 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
 <!-- HOW IT WORKS -->
 <section class="how" id="process">
   <div class="wrap">
-    <div class="sec-eyebrow">Process</div>
-    <h2>How we work together</h2>
-    <p class="sec-desc">Clear, simple, remote-friendly.</p>
+    <div class="sec-eyebrow" data-en="Process" data-es="Proceso">Process</div>
+    <h2 data-en="How we work together" data-es="Como trabajamos juntos">How we work together</h2>
+    <p class="sec-desc" data-en="Clear, simple, remote-friendly." data-es="Claro, simple, 100% remoto.">Clear, simple, remote-friendly.</p>
     <div class="steps">
       <div class="step">
         <div class="step-n">01</div>
-        <div class="step-title">You describe the problem</div>
-        <div class="step-desc">Tell me what needs automating, fixing, or testing. A quick call or message is enough to get started.</div>
+        <div class="step-title" data-en="You describe the problem" data-es="Describes el problema">You describe the problem</div>
+        <div class="step-desc" data-en="Tell me what needs automating, fixing, or testing. A quick call or message is enough to get started." data-es="Cuentame que necesitas automatizar, arreglar o probar. Una llamada rapida o mensaje es suficiente.">Tell me what needs automating, fixing, or testing. A quick call or message is enough to get started.</div>
       </div>
       <div class="step">
         <div class="step-n">02</div>
-        <div class="step-title">I send a proposal</div>
-        <div class="step-desc">Scope, timeline, and price. Fixed-rate or hourly — whatever works for you. No surprises.</div>
+        <div class="step-title" data-en="I send a proposal" data-es="Envio una propuesta">I send a proposal</div>
+        <div class="step-desc" data-en="Scope, timeline, and price. Fixed-rate or hourly — whatever works for you. No surprises." data-es="Alcance, tiempo y precio. Tarifa fija o por hora — lo que te funcione. Sin sorpresas.">Scope, timeline, and price. Fixed-rate or hourly — whatever works for you. No surprises.</div>
       </div>
       <div class="step">
         <div class="step-n">03</div>
-        <div class="step-title">I build & deliver</div>
-        <div class="step-desc">Clean code, documented, tested. I keep you updated throughout. You get working software, not just a report.</div>
+        <div class="step-title" data-en="I build &amp; deliver" data-es="Construyo y entrego">I build & deliver</div>
+        <div class="step-desc" data-en="Clean code, documented, tested. I keep you updated throughout. You get working software, not just a report." data-es="Codigo limpio, documentado, probado. Te mantengo informado. Recibes software funcional, no solo un reporte.">Clean code, documented, tested. I keep you updated throughout. You get working software, not just a report.</div>
       </div>
       <div class="step">
         <div class="step-n">04</div>
-        <div class="step-title">You're covered</div>
-        <div class="step-desc">Handover includes documentation and a walkthrough. Available for follow-up questions and future projects.</div>
+        <div class="step-title" data-en="You're covered" data-es="Estas cubierto">You're covered</div>
+        <div class="step-desc" data-en="Handover includes documentation and a walkthrough. Available for follow-up questions and future projects." data-es="La entrega incluye documentacion y un walkthrough. Disponible para preguntas y futuros proyectos.">Handover includes documentation and a walkthrough. Available for follow-up questions and future projects.</div>
       </div>
     </div>
   </div>
@@ -412,9 +494,9 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
 <!-- STACK -->
 <section id="stack">
   <div class="wrap">
-    <div class="sec-eyebrow">Tech stack</div>
-    <h2>Tools & technologies</h2>
-    <p class="sec-desc">Everything I use regularly — not a wish list.</p>
+    <div class="sec-eyebrow" data-en="Tech stack" data-es="Tech stack">Tech stack</div>
+    <h2 data-en="Tools &amp; technologies" data-es="Herramientas y tecnologias">Tools & technologies</h2>
+    <p class="sec-desc" data-en="Everything I use regularly — not a wish list." data-es="Todo lo que uso regularmente — no una lista de deseos.">Everything I use regularly — not a wish list.</p>
     <table class="stack-table">
       <tr><td>QA & Testing</td><td>Selenium, Robot Framework, Serenity BDD, Cucumber, Appium, Postman, JMeter, K6</td></tr>
       <tr><td>Automation / RPA</td><td>Python scripts, C# desktop automation, Blue Prism, Power Automate, Automation Anywhere</td></tr>
@@ -428,27 +510,26 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
 
 <!-- CTA BAND -->
 <section class="cta-band">
-  <h2>Ready to automate something?</h2>
-  <p>Let's talk about your project. I respond within 24 hours.</p>
+  <h2 data-en="Ready to automate something?" data-es="Listo para automatizar algo?">Ready to automate something?</h2>
+  <p data-en="Let's talk about your project. I respond within 24 hours." data-es="Hablemos de tu proyecto. Respondo en menos de 24 horas.">Let's talk about your project. I respond within 24 hours.</p>
   <div class="cta-links">
-    <a href="mailto:christiam.alberth.ruiz@gmail.com" class="cta-btn cta-white">Send me an email</a>
-    <a href="https://linkedin.com/in/alberthruiz" target="_blank" class="cta-btn cta-outline-w">Connect on LinkedIn</a>
-    <a href="https://github.com/AlberthRuiz" target="_blank" class="cta-btn cta-outline-w">See my GitHub</a>
+    <a href="mailto:christiam.alberth.ruiz@gmail.com" class="cta-btn cta-white" data-en="Send me an email" data-es="Enviar email">Send me an email</a>
+    <a href="https://linkedin.com/in/alberthruiz" target="_blank" class="cta-btn cta-outline-w" data-en="Connect on LinkedIn" data-es="Conectar en LinkedIn">Connect on LinkedIn</a>
+    <a href="https://github.com/AlberthRuiz" target="_blank" class="cta-btn cta-outline-w" data-en="See my GitHub" data-es="Ver mi GitHub">See my GitHub</a>
   </div>
 </section>
 
 <!-- CONTACT DETAILS -->
-<div class="contact-row-sec">
+<div class="contact-row-sec" id="contact">
   <div class="wrap">
     <div class="cinfo">
       <div class="cinfo-left">
         <h3>Christiam Mendoza</h3>
-        <p>QA Automation & RPA Engineer — Lima, Peru — Available worldwide, 100% remote</p>
+        <p data-en="QA Automation &amp; RPA Engineer — Lima, Peru — Available worldwide, 100% remote" data-es="Ingeniero QA Automation &amp; RPA — Lima, Peru — Disponible mundialmente, 100% remoto">QA Automation & RPA Engineer — Lima, Peru — Available worldwide, 100% remote</p>
       </div>
       <div class="cinfo-links">
         <a href="mailto:christiam.alberth.ruiz@gmail.com" class="ci-link">christiam.alberth.ruiz@gmail.com</a>
-        <a href="tel:+51938197341" class="ci-link">+51 938 197 341</a>
-        <a href="https://linkedin.com/in/alberthruiz" target="_blank" class="ci-link">LinkedIn</a>
+<a href="https://linkedin.com/in/alberthruiz" target="_blank" class="ci-link">LinkedIn</a>
         <a href="https://github.com/AlberthRuiz" target="_blank" class="ci-link">GitHub</a>
       </div>
     </div>
@@ -457,8 +538,41 @@ footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
 
 <footer>
   <p>© 2026 Christiam Mendoza</p>
-  <p>Built to win clients, not to impress developers.</p>
+  <p data-en="Built to win clients, not to impress developers." data-es="Hecho para ganar clientes, no para impresionar desarrolladores.">Built to win clients, not to impress developers.</p>
 </footer>
 
+<script>
+(function() {
+  /* ── Language toggle ── */
+  var lang = 'en';
+  var toggle = document.getElementById('langToggle');
+  toggle.addEventListener('click', function(e) {
+    if (e.target.tagName !== 'BUTTON' || e.target.dataset.lang === lang) return;
+    lang = e.target.dataset.lang;
+    toggle.querySelector('.active').classList.remove('active');
+    e.target.classList.add('active');
+    document.querySelectorAll('[data-' + lang + ']').forEach(function(el) {
+      el.innerHTML = el.getAttribute('data-' + lang);
+    });
+    document.documentElement.lang = lang;
+  });
+
+  /* ── Mobile menu ── */
+  var burger = document.getElementById('navBurger');
+  var menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function() {
+    burger.classList.toggle('open');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  });
+  menu.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      burger.classList.remove('open');
+      menu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+})();
+</script>
 </body>
 </html>
