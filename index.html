@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christiam Mendoza — QA Automation & Dev</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #18170F;
+  --paper:  #F7F5EF;
+  --warm:   #EDEBE3;
+  --border: #D8D5CC;
+  --muted:  #6B6959;
+  --blue:   #1C3F7C;
+  --blue-l: #E8EDF7;
+  --green:  #1A5E3A;
+  --green-l:#E4F2EA;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans:  'DM Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--paper); border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 5vw; height: 56px;
+}
+.nav-name { font-family: var(--serif); font-size: 1rem; font-weight: 400; }
+.nav-cta {
+  display: inline-flex; align-items: center;
+  padding: 0.45rem 1.1rem; background: var(--blue); color: #fff;
+  font-size: 0.8rem; font-weight: 500; border-radius: 4px;
+  text-decoration: none; transition: background 0.18s;
+}
+.nav-cta:hover { background: #122d5a; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 88vh; display: flex; flex-direction: column;
+  justify-content: center; padding: 6rem 5vw 4rem;
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 40%, rgba(28,63,124,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(26,94,58,0.05) 0%, transparent 60%);
+}
+.hero-label {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--blue); margin-bottom: 2rem;
+}
+.hero-label span { margin: 0 0.6rem; color: var(--border); }
+h1 {
+  font-family: var(--serif); font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 300; line-height: 1.05; letter-spacing: -0.02em;
+  max-width: 820px; margin-bottom: 2.5rem;
+}
+h1 em { font-style: italic; color: var(--blue); }
+.hero-sub {
+  font-size: 1.05rem; color: var(--muted); max-width: 520px;
+  line-height: 1.8; margin-bottom: 3rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-main {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 2rem; background: var(--blue); color: #fff;
+  font-size: 0.88rem; font-weight: 500; border-radius: 5px;
+  text-decoration: none; transition: background 0.18s;
+}
+.btn-main:hover { background: #122d5a; }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 2rem; border: 1px solid var(--border);
+  color: var(--ink); font-size: 0.88rem; font-weight: 500;
+  border-radius: 5px; text-decoration: none; transition: border-color 0.18s, color 0.18s;
+}
+.btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+.hero-stats {
+  position: absolute; bottom: 3rem; right: 5vw;
+  display: flex; gap: 3rem;
+}
+.hstat { text-align: right; }
+.hstat-n { font-family: var(--serif); font-size: 2.4rem; font-weight: 300; color: var(--blue); line-height: 1; }
+.hstat-l { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+/* ── SECTION WRAPPER ── */
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 5vw; }
+section { padding: 5.5rem 0; }
+.sec-eyebrow { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 300; line-height: 1.15; margin-bottom: 0.4rem; }
+.sec-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 3rem; line-height: 1.75; max-width: 560px; }
+
+/* ── SERVICES ── */
+.services { background: var(--warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.svc-card {
+  padding: 2.5rem 2rem; border-right: 1px solid var(--border);
+  transition: background 0.18s;
+}
+.svc-card:last-child { border-right: none; }
+.svc-card:hover { background: var(--paper); }
+.svc-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 300; color: var(--border); line-height: 1; margin-bottom: 1.4rem; }
+.svc-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.6rem; }
+.svc-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.4rem; }
+.svc-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+.svc-list li { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
+.svc-list li::before { content: ''; width: 4px; height: 4px; background: var(--blue); border-radius: 50%; flex-shrink: 0; }
+
+/* ── WORK / PROJECTS ── */
+.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.work-card {
+  background: var(--paper); padding: 2.5rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  transition: background 0.18s;
+}
+.work-card:hover { background: var(--blue-l); }
+.wc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.wc-lang {
+  font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.1em; padding: 0.22rem 0.6rem; border-radius: 3px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.py { background: #FEF9C3; color: #713F12; }
+.cs { background: #EDE9FE; color: #5B21B6; }
+.ht { background: #DCFCE7; color: #14532D; }
+.da { background: #E0F2FE; color: #075985; }
+.wc-title { font-size: 1rem; font-weight: 600; }
+.wc-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.75; }
+.wc-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pill { font-size: 0.72rem; padding: 0.2rem 0.55rem; background: var(--warm); color: var(--muted); border-radius: 3px; }
+.wc-link {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.78rem; font-weight: 500; color: var(--blue);
+  text-decoration: none; margin-top: auto;
+  transition: opacity 0.15s;
+}
+.wc-link:hover { opacity: 0.65; }
+.wc-link::after { content: '→'; }
+
+/* ── HOW IT WORKS ── */
+.how { background: var(--warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.step { padding: 2.5rem 2rem; border-right: 1px solid var(--border); }
+.step:last-child { border-right: none; }
+.step-n { font-family: var(--serif); font-size: 3rem; font-weight: 300; color: var(--border); line-height: 1; margin-bottom: 1rem; }
+.step-title { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.5rem; }
+.step-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+/* ── STACK ── */
+.stack-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); }
+.stack-table tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+.stack-table tr:last-child { border-bottom: none; }
+.stack-table tr:hover { background: var(--blue-l); }
+.stack-table td { padding: 1rem 1.4rem; font-size: 0.88rem; vertical-align: middle; }
+.stack-table td:first-child {
+  font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--muted); width: 180px;
+  border-right: 1px solid var(--border); white-space: nowrap;
+  background: var(--warm);
+}
+
+/* ── CTA BAND ── */
+.cta-band {
+  background: var(--blue); padding: 6rem 5vw;
+  text-align: center;
+}
+.cta-band h2 {
+  font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300; color: #fff; margin-bottom: 1rem;
+}
+.cta-band p { font-size: 1rem; color: rgba(255,255,255,0.65); margin-bottom: 2.5rem; }
+.cta-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2rem; font-size: 0.88rem; font-weight: 500;
+  border-radius: 5px; text-decoration: none; transition: all 0.18s;
+}
+.cta-white { background: #fff; color: var(--blue); }
+.cta-white:hover { background: #e8edf7; }
+.cta-outline-w { border: 1px solid rgba(255,255,255,0.35); color: #fff; }
+.cta-outline-w:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+/* ── CONTACT ROW ── */
+.contact-row-sec { border-top: 1px solid var(--border); padding: 4rem 0; }
+.cinfo { display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; justify-content: space-between; }
+.cinfo-left h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; margin-bottom: 0.3rem; }
+.cinfo-left p { font-size: 0.85rem; color: var(--muted); }
+.cinfo-links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.ci-link {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 1.1rem; border: 1px solid var(--border);
+  font-size: 0.82rem; color: var(--ink); text-decoration: none;
+  border-radius: 4px; transition: border-color 0.18s, color 0.18s;
+}
+.ci-link:hover { border-color: var(--blue); color: var(--blue); }
+
+footer {
+  background: var(--ink); padding: 1.4rem 5vw;
+  display: flex; justify-content: space-between; align-items: center;
+}
+footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+
+@media (max-width: 900px) {
+  .svc-grid, .steps { grid-template-columns: 1fr; }
+  .svc-card, .step { border-right: none; border-bottom: 1px solid var(--border); }
+  .work-grid { grid-template-columns: 1fr; }
+  .hero-stats { position: static; flex-direction: row; flex-wrap: wrap; gap: 2rem; margin-top: 3rem; }
+  .hstat { text-align: left; }
+}
+@media (max-width: 600px) {
+  nav { padding: 0 1.2rem; }
+  .hero { padding: 5rem 1.2rem 3rem; }
+  .wrap { padding: 0 1.2rem; }
+  .cta-band { padding: 4rem 1.2rem; }
+  footer { flex-direction: column; gap: 0.4rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Christiam Mendoza</div>
+  <a href="mailto:christiam.alberth.ruiz@gmail.com" class="nav-cta">Hire me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-label">QA Automation <span>·</span> RPA <span>·</span> Dev <span>·</span> Lima, Peru</div>
+  <h1>I break things <em>on purpose</em><br>so your users don't.</h1>
+  <p class="hero-sub">
+    Senior QA Automation & RPA Engineer with 10+ years automating tests, building bots, and shipping reliable software. Available for freelance projects — remote, worldwide.
+  </p>
+  <div class="hero-actions">
+    <a href="mailto:christiam.alberth.ruiz@gmail.com" class="btn-main">Hire me for your project</a>
+    <a href="https://github.com/AlberthRuiz" target="_blank" class="btn-ghost">See my GitHub</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat">
+      <div class="hstat-n">10+</div>
+      <div class="hstat-l">Years experience</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-n">85%</div>
+      <div class="hstat-l">Test coverage reached</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-n">2K</div>
+      <div class="hstat-l">Manual hours/mo saved</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-eyebrow">What I do</div>
+    <h2>Services</h2>
+    <p class="sec-desc">Whether you need test automation, a bot that handles repetitive work, or a developer who understands quality — I've got you covered.</p>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-num">01</div>
+        <div class="svc-title">QA Automation</div>
+        <div class="svc-desc">End-to-end test frameworks for web, mobile, and APIs. CI/CD integration so every push is validated automatically.</div>
+        <ul class="svc-list">
+          <li>Selenium / Robot Framework / Playwright</li>
+          <li>API testing with Postman & Python</li>
+          <li>CI/CD pipeline integration (GitHub Actions, TeamCity)</li>
+          <li>Bug reports, test plans, test cases</li>
+          <li>Performance testing with JMeter / K6</li>
+        </ul>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">02</div>
+        <div class="svc-title">Process Automation & Bots</div>
+        <div class="svc-desc">Automate the boring stuff. From data extraction and form filling to multi-system integrations and scheduled reports.</div>
+        <ul class="svc-list">
+          <li>Web scraping & data extraction</li>
+          <li>Desktop process automation (C#, Python)</li>
+          <li>RPA bots (Blue Prism, Power Automate)</li>
+          <li>Excel/PDF/email automation</li>
+          <li>Custom scripts for repetitive tasks</li>
+        </ul>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">03</div>
+        <div class="svc-title">Development</div>
+        <div class="svc-desc">Full-stack capable. I can build the tool, then make sure it works. Web apps, APIs, mobile apps, and internal dashboards.</div>
+        <ul class="svc-list">
+          <li>Python / C# backend scripts & APIs</li>
+          <li>Flutter / Dart mobile apps</li>
+          <li>HTML / CSS / JS frontend</li>
+          <li>SQL databases & data validation</li>
+          <li>GCP, Docker, Git workflows</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK / PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-eyebrow">Code samples</div>
+    <h2>Projects on GitHub</h2>
+    <p class="sec-desc">Real code I've written. Open source, verifiable, with documentation.</p>
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="wc-top">
+          <div class="wc-title">Automation Challenge</div>
+          <span class="wc-lang py">Python</span>
+        </div>
+        <div class="wc-desc">Full automation project with two modules: UI testing via Selenium WebDriver (user registration flows) and API testing against REST endpoints. Includes a Selenium abstraction layer, test data generation with Faker, logging, and structured output folders.</div>
+        <div class="wc-pills">
+          <span class="pill">Selenium</span>
+          <span class="pill">Pytest</span>
+          <span class="pill">API testing</span>
+          <span class="pill">Page Object</span>
+          <span class="pill">Faker</span>
+        </div>
+        <a href="https://github.com/AlberthRuiz/AutmationChallenge" target="_blank" class="wc-link">View on GitHub</a>
+      </div>
+
+      <div class="work-card">
+        <div class="wc-top">
+          <div class="wc-title">Window Killer Utility (miscs)</div>
+          <span class="wc-lang cs">C#</span>
+        </div>
+        <div class="wc-desc">Desktop automation tool in C# that automatically closes pop-up windows across multiple Windows processes. Reads a config.xml file to identify which windows to target — useful for automating legacy enterprise applications that constantly interrupt RPA workflows.</div>
+        <div class="wc-pills">
+          <span class="pill">C# .NET</span>
+          <span class="pill">Windows API</span>
+          <span class="pill">XML config</span>
+          <span class="pill">Process automation</span>
+        </div>
+        <a href="https://github.com/AlberthRuiz/miscs" target="_blank" class="wc-link">View on GitHub</a>
+      </div>
+
+      <div class="work-card">
+        <div class="wc-top">
+          <div class="wc-title">SaveMoney App</div>
+          <span class="wc-lang ht">HTML</span>
+        </div>
+        <div class="wc-desc">Personal finance web application. Frontend project showcasing ability to design and ship functional browser-based tools. Useful as a reference for clients needing lightweight web apps or internal dashboards.</div>
+        <div class="wc-pills">
+          <span class="pill">HTML / CSS</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">Web app</span>
+        </div>
+        <a href="https://github.com/AlberthRuiz/savemoney_app" target="_blank" class="wc-link">View on GitHub</a>
+      </div>
+
+      <div class="work-card">
+        <div class="wc-top">
+          <div class="wc-title">Flutter Mobile Apps</div>
+          <span class="wc-lang da">Dart</span>
+        </div>
+        <div class="wc-desc">Cross-platform mobile development with Flutter & Dart. Projects include a dice app and an initial app scaffold. Evidence of mobile development capability — relevant for clients needing mobile QA (Appium) or Flutter app development.</div>
+        <div class="wc-pills">
+          <span class="pill">Flutter</span>
+          <span class="pill">Dart</span>
+          <span class="pill">Mobile</span>
+          <span class="pill">Cross-platform</span>
+        </div>
+        <a href="https://github.com/AlberthRuiz/flutter_diceapp" target="_blank" class="wc-link">View on GitHub</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="process">
+  <div class="wrap">
+    <div class="sec-eyebrow">Process</div>
+    <h2>How we work together</h2>
+    <p class="sec-desc">Clear, simple, remote-friendly.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-title">You describe the problem</div>
+        <div class="step-desc">Tell me what needs automating, fixing, or testing. A quick call or message is enough to get started.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-title">I send a proposal</div>
+        <div class="step-desc">Scope, timeline, and price. Fixed-rate or hourly — whatever works for you. No surprises.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-title">I build & deliver</div>
+        <div class="step-desc">Clean code, documented, tested. I keep you updated throughout. You get working software, not just a report.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">04</div>
+        <div class="step-title">You're covered</div>
+        <div class="step-desc">Handover includes documentation and a walkthrough. Available for follow-up questions and future projects.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-eyebrow">Tech stack</div>
+    <h2>Tools & technologies</h2>
+    <p class="sec-desc">Everything I use regularly — not a wish list.</p>
+    <table class="stack-table">
+      <tr><td>QA & Testing</td><td>Selenium, Robot Framework, Serenity BDD, Cucumber, Appium, Postman, JMeter, K6</td></tr>
+      <tr><td>Automation / RPA</td><td>Python scripts, C# desktop automation, Blue Prism, Power Automate, Automation Anywhere</td></tr>
+      <tr><td>Languages</td><td>Python, C#, SQL, Dart/Flutter, Kotlin, Java (basic), JavaScript (basic)</td></tr>
+      <tr><td>CI/CD & Cloud</td><td>Git, GitHub Actions, TeamCity, Docker, Google Cloud Platform</td></tr>
+      <tr><td>Databases</td><td>SQL Server, MariaDB, SQLite, Firebase</td></tr>
+      <tr><td>Test management</td><td>Jira, Zephyr, TestRail</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <h2>Ready to automate something?</h2>
+  <p>Let's talk about your project. I respond within 24 hours.</p>
+  <div class="cta-links">
+    <a href="mailto:christiam.alberth.ruiz@gmail.com" class="cta-btn cta-white">Send me an email</a>
+    <a href="https://linkedin.com/in/alberthruiz" target="_blank" class="cta-btn cta-outline-w">Connect on LinkedIn</a>
+    <a href="https://github.com/AlberthRuiz" target="_blank" class="cta-btn cta-outline-w">See my GitHub</a>
+  </div>
+</section>
+
+<!-- CONTACT DETAILS -->
+<div class="contact-row-sec">
+  <div class="wrap">
+    <div class="cinfo">
+      <div class="cinfo-left">
+        <h3>Christiam Mendoza</h3>
+        <p>QA Automation & RPA Engineer — Lima, Peru — Available worldwide, 100% remote</p>
+      </div>
+      <div class="cinfo-links">
+        <a href="mailto:christiam.alberth.ruiz@gmail.com" class="ci-link">christiam.alberth.ruiz@gmail.com</a>
+        <a href="tel:+51938197341" class="ci-link">+51 938 197 341</a>
+        <a href="https://linkedin.com/in/alberthruiz" target="_blank" class="ci-link">LinkedIn</a>
+        <a href="https://github.com/AlberthRuiz" target="_blank" class="ci-link">GitHub</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Christiam Mendoza</p>
+  <p>Built to win clients, not to impress developers.</p>
+</footer>
+
+</body>
+</html>
