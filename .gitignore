@@ -3,3 +3,4 @@
 .impeccable/mocks/
 .impeccable/live/
 shots/
+.playwright-mcp/

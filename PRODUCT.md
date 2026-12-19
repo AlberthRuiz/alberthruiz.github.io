@@ -44,7 +44,7 @@ A senior QA Automation, RPA, and software engineer with 10+ years of experience 
 - **Name**: Christiam Mendoza (`@AlberthRuiz`) — Lima, Peru; 100% remote worldwide.
 - **Bilingual parity**: Complete, idiomatic English (`en`) and Spanish (`es`) coverage across 100% of visible UI copy, navigation, metadata, mock workspace labels, diagram labels, project descriptions, stack table, and footer, with proper Spanish diacritics (`ñ`, accents, `¿`).
 - **Voice**: Direct, technical, grounded, senior systems-engineer register (`technical-dry`). No slogans, no hype words, no self-deprecating disclaimers (e.g., avoid `"(basic)"` labels or apologetic project notes), and no footer jokes.
-- **Primary action**: Single consistent CTA wording everywhere (`Send project brief` / `Enviar brief del proyecto`) pointing to `mailto:christiam.alberth.ruiz@gmail.com`.
+- **Primary action**: `Start a project` / `Iniciar un proyecto` opens a contact popover (copy email, Gmail web compose, mail app, LinkedIn), so contact works without a desktop mail client.
 - **Verified contacts**:
   - `mailto:christiam.alberth.ruiz@gmail.com`
   - `https://github.com/AlberthRuiz`
