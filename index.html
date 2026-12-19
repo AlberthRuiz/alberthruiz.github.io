@@ -1,578 +1,777 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<!-- impeccable-disable pulsing-dot, radial-halo, codex-grid-background -- unused rules inside the kit stylesheets this page links unedited (layout.css .ly-live, cards.css .panel ground, diagram.css grid ground); no element on this page uses them -->
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-tone="dark" data-motion>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christiam Mendoza — QA Automation & Dev</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christiam Mendoza · QA automation and RPA bots</title>
+<meta name="description" content="Christiam Mendoza builds automated tests for websites, mobile apps and REST APIs. He develops Windows bots and works remotely from Lima, Peru.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Christiam Mendoza · QA automation and RPA bots">
+<meta property="og:description" content="Inspect Christiam Mendoza’s Selenium tests and Windows automation code on GitHub. Send a brief in English or Spanish.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="canonical" href="https://alberthruiz.github.io/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
 <style>
-:root {
-  --ink:    #18170F;
-  --paper:  #F7F5EF;
-  --warm:   #EDEBE3;
-  --border: #D8D5CC;
-  --muted:  #6B6959;
-  --blue:   #1C3F7C;
-  --blue-l: #E8EDF7;
-  --green:  #1A5E3A;
-  --green-l:#E4F2EA;
-  --serif: 'Fraunces', Georgia, serif;
-  --sans:  'Inter', system-ui, sans-serif;
+/* the dealt palette and pairing as start.mjs printed them; html:root repeats the selector so a scanner that reads the linked sheets after this block still resolves them */
+:root, html:root {
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+</style>
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+<!-- page CSS: the surfaces the browser draws, the hero's runner window, the workspace frame, the stack rows -->
+<style>
+  /* the browser's own surfaces, themed from the palette */
+  ::selection { background: #dafa9c; color: #0f0f0f; }
+  html { scrollbar-color: #3a3a3a #0f0f0f; }
+  .ground-inverse ::selection { background: #0f0f0f; color: #ffffff; }
+  .tnum, .ws__figure, .chip { font-variant-numeric: tabular-nums; }
+  code, .code { font-family: var(--font-mono); font-size: 13px; font-weight: 400; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  :root { --fail: #ff8f80; }
 
-/* ── NAV ── */
-nav {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(247,245,239,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 0 5vw; height: 56px;
-}
-.nav-name { font-family: var(--serif); font-size: 1rem; font-weight: 400; }
-.nav-links {
-  display: flex; align-items: center; gap: 1.8rem; list-style: none;
-}
-.nav-links a {
-  font-size: 0.82rem; font-weight: 500; color: var(--muted);
-  text-decoration: none; transition: color 0.18s; letter-spacing: 0.01em;
-}
-.nav-links a:hover { color: var(--ink); }
-.nav-right { display: flex; align-items: center; gap: 0.75rem; }
-.lang-toggle {
-  display: inline-flex; align-items: center;
-  background: var(--warm); border: 1px solid var(--border);
-  border-radius: 6px; overflow: hidden; padding: 2px;
-  cursor: pointer; user-select: none;
-}
-.lang-toggle button {
-  border: none; background: transparent; cursor: pointer;
-  padding: 0.3rem 0.65rem; font-size: 0.75rem; font-weight: 500;
-  font-family: var(--sans); color: var(--muted);
-  border-radius: 4px; transition: all 0.18s;
-  line-height: 1;
-}
-.lang-toggle button.active {
-  background: var(--blue); color: #fff;
-  box-shadow: 0 1px 3px rgba(28,63,124,0.25);
-}
-.lang-toggle button:hover:not(.active) { color: var(--ink); }
-.nav-cta {
-  display: inline-flex; align-items: center;
-  padding: 0.45rem 1.1rem; background: var(--blue); color: #fff;
-  font-size: 0.8rem; font-weight: 500; border-radius: 4px;
-  text-decoration: none; transition: background 0.18s;
-}
-.nav-cta:hover { background: #122d5a; }
+  /* the language link keeps one width in both languages, so the bar never shifts */
+  #langSwitch { min-width: 76px; justify-content: center; }
+  /* 1024-1279: the bar holds the mark, the four words, the language link and the button; the name goes to the screen reader */
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav__bar > .nav__logo .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+  /* a phone: the name has 17 letters, so the bar keeps the mark, the main button and the menu button (system.css: the client's to shorten to its mark) */
+  @media (max-width: 639px) { .nav__bar > .nav__logo .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .nav__bar > .nav__logo .mark { width: 24px; height: 24px; } }
+  /* the section on screen: its word in the bar takes the kit's still 2px line */
+  .nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: var(--accent); }
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav__link[aria-current="location"]::after { left: var(--s-2); right: var(--s-2); } }
+  @media (max-width: 1023px) { .nav.is-open .nav__link[aria-current="location"]::after { left: 0; right: auto; width: 24px; bottom: 10px; } }
 
-/* ── HAMBURGER ── */
-.nav-burger {
-  display: none; background: none; border: none; cursor: pointer;
-  width: 28px; height: 20px; position: relative; flex-shrink: 0;
-}
-.nav-burger span {
-  display: block; position: absolute; left: 0; width: 100%; height: 2px;
-  background: var(--ink); border-radius: 2px; transition: all 0.25s;
-}
-.nav-burger span:nth-child(1) { top: 0; }
-.nav-burger span:nth-child(2) { top: 9px; }
-.nav-burger span:nth-child(3) { top: 18px; }
-.nav-burger.open span:nth-child(1) { top: 9px; transform: rotate(45deg); }
-.nav-burger.open span:nth-child(2) { opacity: 0; }
-.nav-burger.open span:nth-child(3) { top: 9px; transform: rotate(-45deg); }
+  /* hero: the arc mark inline in the headline, the runner window on a flat elevated surface */
+  .hero .hero__lead { color: color-mix(in oklab, var(--ink) 84%, var(--bg)); }
+  .hero--centred .hero__window { background: #141414; border: 1px solid var(--line); padding: var(--s-6); }
+  .run { background: var(--p-surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: hidden; text-align: left; color: var(--ink);
+         box-shadow: 0 24px 48px -24px rgb(0 0 0 / .7); }
+  .run__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); height: 44px; padding: 0 var(--s-4); border-bottom: 1px solid var(--line); }
+  .run__title { font-size: 14px; font-weight: 500; }
+  .run__tools { display: flex; gap: var(--s-2); }
+  .run__body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .run__col { display: grid; gap: 10px; align-content: start; padding: var(--s-4) var(--s-5) var(--s-5); }
+  .run__col + .run__col { border-left: 1px solid var(--line); }
+  .run__h { display: flex; align-items: center; gap: var(--s-2); font-size: 15px; font-weight: 500; }
+  .run__line { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+  .run__line code { color: var(--ink); }
+  .run__state { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
+  .run__state svg { width: 14px; height: 14px; flex: none; }
+  .is-fail { color: var(--fail); }
+  .is-ok { color: var(--accent); }
+  @media (max-width: 639px) {
+    .run__body { grid-template-columns: minmax(0, 1fr); }
+    .run__col { padding: 12px 14px; gap: 6px; }
+    .run__col + .run__col { border-left: 0; border-top: 1px solid var(--line); }
+    .run__assert { display: none; }
+    .run__tools { display: none; }
+  }
 
-/* ── MOBILE NAV ── */
-.mobile-menu {
-  display: none; position: fixed; top: 56px; left: 0; right: 0; bottom: 0;
-  background: rgba(247,245,239,0.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  z-index: 99; flex-direction: column; align-items: center;
-  justify-content: center; gap: 2rem;
-}
-.mobile-menu.open { display: flex; }
-.mobile-menu a {
-  font-family: var(--serif); font-size: 1.6rem; font-weight: 300;
-  color: var(--ink); text-decoration: none; transition: color 0.18s;
-}
-.mobile-menu a:hover { color: var(--blue); }
+  /* status chips inside the drawn windows: a tint of their state, never a filled accent */
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: var(--r-sm); font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .chip--ok { color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); }
+  .chip--fail { color: var(--fail); background: color-mix(in oklab, var(--fail) 14%, transparent); }
 
-/* ── HERO ── */
-.hero {
-  min-height: 88vh; display: flex; flex-direction: column;
-  justify-content: center; padding: 6rem 5vw 4rem;
-  border-bottom: 1px solid var(--border);
-  position: relative; overflow: hidden;
-}
-.hero-bg {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 50% at 85% 40%, rgba(28,63,124,0.06) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(26,94,58,0.05) 0%, transparent 60%);
-}
-.hero-label {
-  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--blue); margin-bottom: 2rem;
-}
-.hero-label span { margin: 0 0.6rem; color: var(--border); }
-h1 {
-  font-family: var(--serif); font-size: clamp(3rem, 7vw, 6rem);
-  font-weight: 300; line-height: 1.05; letter-spacing: -0.02em;
-  max-width: 820px; margin-bottom: 2.5rem;
-}
-h1 em { font-style: italic; color: var(--blue); }
-.hero-sub {
-  font-size: 1.05rem; color: var(--muted); max-width: 520px;
-  line-height: 1.8; margin-bottom: 3rem;
-}
-.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-.btn-main {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.85rem 2rem; background: var(--blue); color: #fff;
-  font-size: 0.88rem; font-weight: 500; border-radius: 5px;
-  text-decoration: none; transition: background 0.18s;
-}
-.btn-main:hover { background: #122d5a; }
-.btn-ghost {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.85rem 2rem; border: 1px solid var(--border);
-  color: var(--ink); font-size: 0.88rem; font-weight: 500;
-  border-radius: 5px; text-decoration: none; transition: border-color 0.18s, color 0.18s;
-}
-.btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
-.hero-stats {
-  position: absolute; bottom: 3rem; right: 5vw;
-  display: flex; gap: 3rem;
-}
-.hstat { text-align: right; }
-.hstat-n { font-family: var(--serif); font-size: 2.4rem; font-weight: 300; color: var(--blue); line-height: 1; }
-.hstat-l { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+  /* #inspection: the head as the page's split (h2 on 5 columns, the line from the split), then the workspace window */
+  .split-head { row-gap: var(--s-4); }
+  .split-head > p { font-size: var(--t-lead); line-height: 1.5; max-width: 52ch; }
+  .ws { display: flex; flex-direction: column; margin-top: var(--s-7); background: #141414; border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: clip; }
+  #inspection .ws { min-height: min-content; }
+  .ws__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: 10px var(--s-4); border-bottom: 1px solid var(--line); }
+  .ws__panels { flex: 1 1 auto; display: grid; min-height: 0; }
+  .ws__panel { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+  .ws__head { display: flex; align-items: center; gap: var(--s-3); padding: 14px var(--s-5); border-bottom: 1px solid var(--line); }
+  .ws__title { font-size: 15px; font-weight: 500; }
+  .ws__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 0; }
+  .ws__list { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4) var(--s-5) var(--s-5); border-right: 1px solid var(--line); }
+  .ws__label { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .ws__rows { display: grid; gap: 4px; }
+  .ws__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px var(--s-3); padding: 10px var(--s-3); border-radius: var(--r-md); }
+  .ws__row.is-on { background: color-mix(in oklab, var(--ink) 6%, transparent); box-shadow: inset 0 0 0 1px var(--line); }
+  .ws__row b { font-weight: 500; font-size: 15px; }
+  .ws__row .ws__sub { grid-column: 1; font-size: 13px; color: var(--muted); }
+  .ws__row .chip { grid-column: 2; grid-row: 1 / span 2; }
+  .ws__status { margin-top: auto; display: flex; align-items: center; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--line); font-size: 15px; font-weight: 500; }
+  .ws__status svg { width: 16px; height: 16px; flex: none; }
+  .ws__open { display: grid; align-content: start; gap: 0; padding: var(--s-4) var(--s-5) var(--s-5); }
+  .ws__open > .ws__label { margin-bottom: var(--s-2); }
+  .kv { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 4px var(--s-4); align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); }
+  .kv > dt { font-size: 14px; color: var(--muted); }
+  .kv > dd { margin: 0; font-size: 15px; }
+  .kv--pair > dd { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+  .kv--pair span { display: inline-flex; gap: var(--s-2); align-items: baseline; font-size: 14px; color: var(--muted); }
+  .ws__note { padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; }
+  .ws__foot { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); gap: var(--s-3) var(--s-6); align-items: baseline; padding: var(--s-4) var(--s-5); border-top: 1px solid var(--line); }
+  .ws__foot p { font-size: 15px; line-height: 1.5; }
+  .ws__figure { font-weight: 500; color: var(--accent); }
+  @media (max-width: 1023px) {
+    .ws__grid { grid-template-columns: minmax(0, 1fr); }
+    .ws__list { border-right: 0; border-bottom: 1px solid var(--line); }
+    .ws__status { margin-top: var(--s-2); }
+    .ws__foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .ws__foot > .ws__label { grid-column: 1 / -1; }
+  }
+  @media (max-width: 639px) {
+    .ws { margin-top: var(--s-6); }
+    .ws__bar { padding: 8px 12px; }
+    .ws__bar .ws__bar-icons { display: none; }
+    .ws__head { padding: 12px 14px; }
+    .ws__list, .ws__open { padding: 12px 14px 14px; }
+    .ws__list .ws__label, .ws__open > .ws__label { display: none; }
+    .ws__row { padding: 8px 10px; }
+    .kv { grid-template-columns: minmax(0, 1fr); padding: 8px 0; }
+    .ws__foot { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; gap: 6px; }
+  }
 
-/* ── SECTION WRAPPER ── */
-.wrap { max-width: 1100px; margin: 0 auto; padding: 0 5vw; }
-section { padding: 5.5rem 0; }
-.sec-eyebrow { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
-h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 300; line-height: 1.15; margin-bottom: 0.4rem; }
-.sec-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 3rem; line-height: 1.75; max-width: 560px; }
+  /* #services: three capability cards, then the pipeline diagram in a flat frame that takes the rest of the screen */
+  .svc { margin-bottom: var(--s-5); }
+  .svc .card { gap: 0; }
+  .svc__icons { display: flex; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .svc__list { display: grid; gap: 6px; margin-top: var(--s-3); }
+  .svc__list li { position: relative; padding-left: 18px; font-size: 16px; line-height: 24px; color: var(--c-text); }
+  .svc__list li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 1px; background: var(--muted); }
+  .dg-frame { padding: 0; background: #141414; border-color: var(--line); min-height: 280px; }
+  .dg-frame > .dg { --dg-halo: 0; }
+  /* the kit's .fill (flex 1 1 0, min-height 0) would fold the frame to a line once the section runs past one screen */
+  #services .dg-frame { min-height: 280px; }
+  /* from 640px the phone's first group dissolves: the heading, the three cards, then the pipeline to the section's foot */
+  @media (min-width: 640px) { #services .svc-lead { display: contents; } #services .svc-lead > .dg-frame { order: 2; } #services .svc { order: 1; } }
+  @media (max-width: 639px) {
+    .dg-frame { min-height: 460px; }
+    /* two screens as two groups (.g2m): the heading and the pipeline, then the three cards */
+    #services .dg-frame { flex: 1 1 auto; min-height: 460px; }
+    #services .svc { margin-bottom: 0; }
+    .svc__icons { margin-bottom: var(--s-2); }
+    .svc__list { gap: 4px; margin-top: var(--s-2); }
+    .svc__list li { font-size: 15px; line-height: 22px; }
+    .svc__list li::before { top: 10px; }
+    #services .svc { row-gap: var(--s-3); }
+  }
 
-/* ── SERVICES ── */
-.services { background: var(--warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
-.svc-card {
-  padding: 2.5rem 2rem; border-right: 1px solid var(--border);
-  transition: background 0.18s;
-}
-.svc-card:last-child { border-right: none; }
-.svc-card:hover { background: var(--paper); }
-.svc-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 300; color: var(--border); line-height: 1; margin-bottom: 1.4rem; }
-.svc-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.6rem; }
-.svc-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.4rem; }
-.svc-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
-.svc-list li { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
-.svc-list li::before { content: ''; width: 4px; height: 4px; background: var(--blue); border-radius: 50%; flex-shrink: 0; }
+  /* #projects: four repository cards, two by two; each holds its words and a drawn picture of what the code does */
+  #projects .grid { row-gap: var(--s-5); }
+  .proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-5); align-items: stretch; }
+  .proj__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); min-width: 0; }
+  .proj__icons { display: flex; gap: 6px; margin-bottom: var(--s-1); }
+  .proj__text h3 { margin: 0; font-family: var(--font-text); font-size: 18px; line-height: 26px; font-weight: 500; letter-spacing: -0.012em; }
+  .proj__text p { margin: 0; font-size: 16px; line-height: 24px; color: var(--c-text); }
+  .proj__text .link { margin-top: auto; padding-top: var(--s-2); font-size: 15px; }
+  /* the panel is a lit field in the palette's light surface (a dark window reads on it; 3:1 and more against the card), no border lines of its own */
+  .proj__shot { padding: var(--s-5); min-height: 216px; margin: calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) 0;
+                background: linear-gradient(160deg, #f4f4f4, var(--p-inv-surface) 55%, #dedede); border: 0; border-radius: calc(var(--c-r) - var(--c-gap)); container-type: inline-size; }
+  .proj__shot .stage { --ax: 20px; --ay: 20px; }
+  .proj__shot .pm-phone { --ax: calc(50% - 76px); --ay: 24px; }
+  .proj__shot .pm { width: min(var(--pm-w, 300px), 100cqw - 40px); }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #projects { --h: 2; }   /* the cards stack their pictures over their words here: two screens, never one and a half */
+    .proj { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+    .proj__shot { order: -1; min-height: 164px; margin: calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) 0; }
+  }
+  @media (max-width: 639px) {
+    /* a phone: the picture on top, then the name with its link on one line and the line under them (the marks stay in the
+       picture and the #stack rows), so the four cards fit two screens */
+    .proj { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+    .proj__shot { order: -1; min-height: 168px; margin: calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)) 0; }
+    .proj__shot .stage { --ay-sm: 16px; --ax-sm: 16px; }
+    #projects .grid { row-gap: var(--s-3); }
+    .proj__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--s-2) var(--s-3); }
+    .proj__icons { display: none; }
+    .proj__text h3 { grid-column: 1; grid-row: 1; }
+    .proj__text .link { grid-column: 2; grid-row: 1; margin: 0; padding: 0; }
+    .proj__text p { grid-column: 1 / -1; }
+    .pm__rows i { display: none; }
+    .pm__dialog-body { display: none; }
+    .pm__label, .pm__rows--money li + li { display: none; }
+  }
 
-/* ── WORK / PROJECTS ── */
-.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
-.work-card {
-  background: var(--paper); padding: 2.5rem;
-  display: flex; flex-direction: column; gap: 1rem;
-  transition: background 0.18s;
-}
-.work-card:hover { background: var(--blue-l); }
-.wc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-.wc-lang {
-  font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.1em; padding: 0.22rem 0.6rem; border-radius: 3px;
-  white-space: nowrap; flex-shrink: 0;
-}
-.py { background: #FEF9C3; color: #713F12; }
-.cs { background: #EDE9FE; color: #5B21B6; }
-.ht { background: #DCFCE7; color: #14532D; }
-.da { background: #E0F2FE; color: #075985; }
-.wc-title { font-size: 1rem; font-weight: 600; }
-.wc-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.75; }
-.wc-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.pill { font-size: 0.72rem; padding: 0.2rem 0.55rem; background: var(--warm); color: var(--muted); border-radius: 3px; }
-.wc-link {
-  display: inline-flex; align-items: center; gap: 0.35rem;
-  font-size: 0.78rem; font-weight: 500; color: var(--blue);
-  text-decoration: none; margin-top: auto;
-  transition: opacity 0.15s;
-}
-.wc-link:hover { opacity: 0.65; }
-.wc-link::after { content: '→'; }
+  /* the drawn pictures in the project cards: small windows on the card's dark frame */
+  .pm { display: grid; gap: 10px; padding: 14px; background: #202020; border: 1px solid var(--line-strong); border-radius: var(--r-md);
+        --muted: #a6a6a6; color: var(--ink); text-align: left; }
+  .pm svg { width: 14px; height: 14px; flex: none; }
+  .pm__bar { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .pm__bar .ic { width: 14px; height: 16px; object-fit: contain; }
+  .pm__rows { display: grid; gap: 6px; }
+  .pm__rows li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--ink) 5%, transparent); }
+  .pm__rows li > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
+  .pm__rows b { font-size: 14px; font-weight: 500; }
+  .pm__rows i { font-style: normal; font-size: 13px; color: var(--muted); }
+  .pm__rows em { display: inline-flex; font-style: normal; }
+  .pm--app { --pm-w: 280px; }
+  .pm__dialog { margin: 4px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: #2a2a2a; }
+  .pm__dialog-bar { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 10px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 500; }
+  .pm__x { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; color: var(--accent-ink); background: var(--accent); }
+  .pm__dialog-body { padding: 12px 10px 14px; font-size: 13px; color: var(--muted); }
+  .pm__rule { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 500; }
+  .pm__rule code { color: var(--ink); }
+  .pm--web { --pm-w: 260px; padding: 0 12px 48px; gap: 0; overflow: hidden; }
+  .pm__bar--web { margin-inline: -12px; }
+  .pm__bar--web { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .pm__bar--web i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 22%, transparent); }
+  .pm__bar--web span { margin-left: 6px; }
+  .pm__web { display: grid; gap: 4px; padding: 14px 2px; }
+  .pm__label { font-size: 13px; color: var(--muted); }
+  .pm__total { font-size: 26px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+  .pm__rows--money li { padding: 6px 10px; }
+  .pm__rows--money span { font-size: 13px; font-variant-numeric: tabular-nums; }
+  .proj__shot .pm--phone { width: 152px; min-height: 260px; padding: 22px 16px; gap: 18px; align-content: start; justify-items: center; border-radius: 26px; background: #202020; margin-inline: auto; }
+  .pm__dice { display: flex; gap: 12px; margin-top: 18px; }
+  .die { position: relative; width: 50px; height: 50px; border-radius: 10px; background: var(--ink); }
+  .die i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #0f0f0f; }
+  .die--5 i:nth-child(1) { left: 9px; top: 9px; } .die--5 i:nth-child(2) { right: 9px; top: 9px; } .die--5 i:nth-child(3) { left: 20.5px; top: 20.5px; }
+  .die--5 i:nth-child(4) { left: 9px; bottom: 9px; } .die--5 i:nth-child(5) { right: 9px; bottom: 9px; }
+  .die--3 i:nth-child(1) { left: 9px; top: 9px; } .die--3 i:nth-child(2) { left: 20.5px; top: 20.5px; } .die--3 i:nth-child(3) { right: 9px; bottom: 9px; }
+  .pm__roll { display: inline-flex; align-items: center; height: 32px; padding: 0 18px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--accent-ink); background: var(--accent); }
 
-/* ── HOW IT WORKS ── */
-.how { background: var(--warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
-.step { padding: 2.5rem 2rem; border-right: 1px solid var(--border); }
-.step:last-child { border-right: none; }
-.step-n { font-family: var(--serif); font-size: 3rem; font-weight: 300; color: var(--border); line-height: 1; margin-bottom: 1rem; }
-.step-title { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.5rem; }
-.step-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+  /* #stack: the white ground, its ruled rows and the four stages. On the light ground a black mark (Robot Framework)
+     keeps its own colour */
+  #stack { padding-inline: var(--gut); }
+  #stack > .wrap { width: min(100%, var(--container)); }
+  #stack .ic-ink { filter: none; }
+  #stack ::selection { background: #0f0f0f; color: #ffffff; }
+  .stack { width: 100%; border-collapse: collapse; }
+  .stack th[scope="row"] { width: 23%; padding: 12px var(--s-5) 12px 0; text-align: left; vertical-align: top; font-size: 16px; font-weight: 500; line-height: 28px; }
+  .stack td { padding: 12px 0; }
+  .stack tbody tr { border-top: 1px solid var(--line); }
+  .stack tbody tr:last-child { border-bottom: 1px solid var(--line); }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px var(--s-5); }
+  .tools li { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 28px; font-size: 15px; line-height: 1.3; }
+  .tools .ic { --ic-s: 20px; width: 20px; height: 20px; object-fit: contain; }
+  .stages { margin-top: var(--s-7); display: grid; gap: var(--s-4); }
+  .stages > h3 { font-family: var(--font-text); font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+  .stages ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); }
+  .stages li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--s-3); align-content: start; }
+  .stages li .step-num { grid-row: 1 / span 2; width: 28px; height: 28px; font-size: 14px; }
+  .stages h4 { font-family: var(--font-text); font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em; }
+  .stages li p { font-size: 16px; line-height: 24px; color: var(--ink); max-width: 34ch; }
+  @media (max-width: 1023px) {
+    .stages ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); }
+  }
+  @media (max-width: 639px) {
+    .stack thead { display: none; }
+    .stack, .stack tbody, .stack tr, .stack th[scope="row"], .stack td { display: block; width: auto; }
+    .stack th[scope="row"] { padding: 12px 0 4px; }
+    .stack td { padding: 0 0 12px; }
+    .tools { gap: 4px var(--s-4); }
+    .tools li { font-size: 14px; }
+    .stages ol { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+    /* two screens on a phone: the steps sit at the section's foot, the air between the tool rows and them */
+    #stack .stages { margin-top: auto; padding-top: var(--s-7); }
+  }
 
-/* ── STACK ── */
-.stack-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); }
-.stack-table tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
-.stack-table tr:last-child { border-bottom: none; }
-.stack-table tr:hover { background: var(--blue-l); }
-.stack-table td { padding: 1rem 1.4rem; font-size: 0.88rem; vertical-align: middle; }
-.stack-table td:first-child {
-  font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.1em; color: var(--muted); width: 180px;
-  border-right: 1px solid var(--border); white-space: nowrap;
-  background: var(--warm);
-}
-
-/* ── CTA BAND ── */
-.cta-band {
-  background: var(--blue); padding: 6rem 5vw;
-  text-align: center;
-}
-.cta-band h2 {
-  font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 300; color: #fff; margin-bottom: 1rem;
-}
-.cta-band p { font-size: 1rem; color: rgba(255,255,255,0.65); margin-bottom: 2.5rem; }
-.cta-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-.cta-btn {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.9rem 2rem; font-size: 0.88rem; font-weight: 500;
-  border-radius: 5px; text-decoration: none; transition: all 0.18s;
-}
-.cta-white { background: #fff; color: var(--blue); }
-.cta-white:hover { background: #e8edf7; }
-.cta-outline-w { border: 1px solid rgba(255,255,255,0.35); color: #fff; }
-.cta-outline-w:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
-
-/* ── CONTACT ROW ── */
-.contact-row-sec { border-top: 1px solid var(--border); padding: 4rem 0; }
-.cinfo { display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; justify-content: space-between; }
-.cinfo-left h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; margin-bottom: 0.3rem; }
-.cinfo-left p { font-size: 0.85rem; color: var(--muted); }
-.cinfo-links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
-.ci-link {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.55rem 1.1rem; border: 1px solid var(--border);
-  font-size: 0.82rem; color: var(--ink); text-decoration: none;
-  border-radius: 4px; transition: border-color 0.18s, color 0.18s;
-}
-.ci-link:hover { border-color: var(--blue); color: var(--blue); }
-
-footer {
-  background: var(--ink); padding: 1.4rem 5vw;
-  display: flex; justify-content: space-between; align-items: center;
-}
-footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
-
-@media (max-width: 900px) {
-  .nav-links { display: none; }
-  .nav-burger { display: block; }
-  .svc-grid, .steps { grid-template-columns: 1fr; }
-  .svc-card, .step { border-right: none; border-bottom: 1px solid var(--border); }
-  .work-grid { grid-template-columns: 1fr; }
-  .hero-stats { position: static; flex-direction: row; flex-wrap: wrap; gap: 2rem; margin-top: 3rem; }
-  .hstat { text-align: left; }
-}
-@media (max-width: 600px) {
-  nav { padding: 0 1.2rem; }
-  .hero { padding: 5rem 1.2rem 3rem; }
-  .wrap { padding: 0 1.2rem; }
-  .cta-band { padding: 4rem 1.2rem; }
-  footer { flex-direction: column; gap: 0.4rem; text-align: center; }
-}
+  /* the close: the name set wide across the .wrap (17 letters, sized to the column at every width) */
+  .close__line { font-size: var(--t-small); color: var(--muted); }
+  .closing .close__word { font-size: min(9.6vw, 140px); line-height: .9; letter-spacing: -0.045em; }
+  @media (max-width: 639px) { .closing .close__word { font-size: 9.2vw; } }
+  .footer__col a[href^="mailto:"] { overflow-wrap: anywhere; }
+  /* the footer follows the white #stack sheet, so it sits on the page's own base: three grounds on the page, not four */
+  html[data-tone="dark"] .footer--dark { --bg: var(--p-bg); }
+  .footer__legal .sep { padding-inline: 6px; }
 </style>
 </head>
 <body>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-name">Christiam Mendoza</div>
-  <ul class="nav-links">
-    <li><a href="#services" data-en="Services" data-es="Servicios">Services</a></li>
-    <li><a href="#projects" data-en="Projects" data-es="Proyectos">Projects</a></li>
-    <li><a href="#process" data-en="Process" data-es="Proceso">Process</a></li>
-    <li><a href="#stack" data-en="Stack" data-es="Stack">Stack</a></li>
-  </ul>
-  <div class="nav-right">
-    <div class="lang-toggle" id="langToggle">
-      <button class="active" data-lang="en">EN</button>
-      <button data-lang="es">ES</button>
+<!-- type: software
+     deal: hero centred, nav nav-centre, close close-word, footer footer-dark, rhythm space (one contrasting ground-inverse
+     section for the moment), buttons solid, mark arc, grounds none
+     palette soot-pale-lime (a test runner's console: near-black ground, pale-lime signal), type schibsted
+     moments: line-carries-colour in #stack (the page turns from the console to the white stack sheet along one lime line) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" data-es="Saltar al contenido">Skip to main content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span><span class="nav__name">Christiam Mendoza</span></a>
+    <nav class="nav__links" aria-label="Main navigation" data-aria-es="Menú principal">
+      <div class="nav__item"><a class="nav__link" href="#inspection" data-es="Flujos">Workflows</a></div>
+      <div class="nav__item"><a class="nav__link" href="#services" data-es="Servicios">Services</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects" data-es="Proyectos">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#stack" data-es="Tecnología">Technology</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="?lang=es" id="langSwitch" data-lang-toggle lang="es" hreflang="es" aria-label="Cambiar idioma a español">Español</a>
+      <a class="btn btn--primary" href="mailto:christiam.alberth.ruiz@gmail.com" data-es="Enviar brief del proyecto">Send project brief</a>
     </div>
-    <a href="#contact" class="nav-cta" data-en="Hire me" data-es="Contratar">Hire me</a>
-    <button class="nav-burger" id="navBurger" aria-label="Menu">
-      <span></span><span></span><span></span>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Open menu" data-aria-es="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
   </div>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#services" data-en="Services" data-es="Servicios">Services</a>
-  <a href="#projects" data-en="Projects" data-es="Proyectos">Projects</a>
-  <a href="#process" data-en="Process" data-es="Proceso">Process</a>
-  <a href="#stack" data-en="Stack" data-es="Stack">Stack</a>
-  <a href="mailto:christiam.alberth.ruiz@gmail.com" data-en="Hire me" data-es="Contratar">Hire me</a>
-</div>
+</header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-label" data-en="QA Automation <span>·</span> RPA <span>·</span> Dev <span>·</span> Lima, Peru" data-es="QA Automation <span>·</span> RPA <span>·</span> Dev <span>·</span> Lima, Peru">QA Automation <span>·</span> RPA <span>·</span> Dev <span>·</span> Lima, Peru</div>
-  <h1 data-en="I break things <em>on purpose</em><br>so your users don't." data-es="Rompo cosas <em>a proposito</em><br>para que tus usuarios no lo hagan.">I break things <em>on purpose</em><br>so your users don't.</h1>
-  <p class="hero-sub" data-en="Senior QA Automation &amp; RPA Engineer with 10+ years automating tests, building bots, and shipping reliable software. Available for freelance projects — remote, worldwide." data-es="Ingeniero Senior en QA Automation y RPA con mas de 10 anos automatizando pruebas, creando bots y entregando software confiable. Disponible para proyectos freelance — remoto, mundial.">
-    Senior QA Automation & RPA Engineer with 10+ years automating tests, building bots, and shipping reliable software. Available for freelance projects — remote, worldwide.
-  </p>
-  <div class="hero-actions">
-    <a href="mailto:christiam.alberth.ruiz@gmail.com" class="btn-main" data-en="Hire me for your project" data-es="Contratar para tu proyecto">Hire me for your project</a>
-    <a href="https://github.com/AlberthRuiz" target="_blank" class="btn-ghost" data-en="See my GitHub" data-es="Ver mi GitHub">See my GitHub</a>
-  </div>
-  <div class="hero-stats">
-    <div class="hstat">
-      <div class="hstat-n">10+</div>
-      <div class="hstat-l" data-en="Years experience" data-es="Anos de experiencia">Years experience</div>
-    </div>
-    <div class="hstat">
-      <div class="hstat-n">85%</div>
-      <div class="hstat-l" data-en="Test coverage reached" data-es="Cobertura de tests alcanzada">Test coverage reached</div>
-    </div>
-    <div class="hstat">
-      <div class="hstat-n">2K</div>
-      <div class="hstat-l" data-en="Manual hours/mo saved" data-es="Horas manuales/mes ahorradas">Manual hours/mo saved</div>
-    </div>
-  </div>
-</section>
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <h1 id="hero-h" data-es="Automatización QA y bots RPA">QA automation and RPA bots</h1>
+        <p class="hero__lead" data-es="Llevo más de 10 años automatizando pruebas y creando bots para Windows. Trabajo a distancia desde Lima, Perú, con equipos de todo el mundo.">I’ve spent 10+ years automating software tests and building Windows bots. From Lima, Peru, I work remotely with teams worldwide.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:christiam.alberth.ruiz@gmail.com"><span data-es="Enviar brief del proyecto">Send project brief</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://github.com/AlberthRuiz" data-es="Ver GitHub">View GitHub</a>
+        </div>
+      </div>
+      <div class="hero__window ic-dark" role="img" aria-label="QA and RPA runner: the checkout API test receives HTTP 500 instead of 201, and WindowKiller.exe closes a matching window" data-aria-es="Ejecución QA y RPA: la prueba de la API de compra recibe HTTP 500 en lugar de 201 y WindowKiller.exe cierra una ventana según la regla">
+        <div class="ly-piece run" data-ui aria-hidden="true">
+          <div class="run__bar">
+            <span class="run__title" data-es="Ejecución QA y RPA">QA &amp; RPA runner</span>
+            <span class="run__tools"><span class="ic-tile ic-tile--24"><img class="ic" data-icon="github-actions" src="assets/icons/github-actions.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--24"><img class="ic" data-icon="windows" src="assets/icons/windows.svg" alt="" width="24" height="24"></span></span>
+          </div>
+          <div class="run__body">
+            <div class="run__col">
+              <p class="run__h"><span class="ic-tile ic-tile--24"><img class="ic ic-tall" data-icon="si:pytest" src="assets/icons/pytest.svg" alt="" width="21" height="24"></span><span data-es="API de compra">Checkout API</span></p>
+              <p class="run__line"><code>POST /api/orders</code></p>
+              <p class="run__line run__assert"><code>assert response.status_code == 201</code></p>
+              <p class="run__state is-fail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-es="Respuesta HTTP 500">Received HTTP 500</span></p>
+            </div>
+            <div class="run__col">
+              <p class="run__h"><span class="ic-tile ic-tile--24"><img class="ic" data-icon="c-sharp" src="assets/icons/c-sharp.svg" alt="" width="22" height="24"></span><code>WindowKiller.exe</code></p>
+              <p class="run__line"><span data-es="Reglas cargadas">Rule file loaded</span><code>config.xml</code></p>
+              <p class="run__state is-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-es="Ventana cerrada según la regla">Matching window closed</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
 
-<!-- SERVICES -->
-<section class="services" id="services">
+  <section class="section" id="inspection" aria-labelledby="inspection-h">
+    <div class="wrap">
+      <div class="grid split-head">
+        <h2 class="span-5" id="inspection-h" data-es="Flujos de pruebas de API y bots en Windows">API test and Windows bot workflows</h2>
+        <p class="span-6 start-7" data-es="Una prueba de compra detecta un error del servidor antes del despliegue. En Windows, un bot cierra una ventana que detendría el proceso.">A checkout test catches a server error before release. On Windows, a bot closes a dialog that would interrupt an unattended workflow.</p>
+      </div>
+      <div class="ws app-frame fill ic-dark" data-ui data-visual>
+        <div class="ws__bar">
+          <div class="tabs" role="tablist" aria-label="Automation workflows" data-aria-es="Flujos de automatización">
+            <button class="tab" type="button" role="tab" id="tab-qa" aria-selected="true" aria-controls="ws-qa" data-es="Pruebas E2E y de API">E2E and API tests</button>
+            <button class="tab" type="button" role="tab" id="tab-rpa" aria-selected="false" aria-controls="ws-rpa" tabindex="-1" data-es="Monitor RPA">RPA watchdog</button>
+          </div>
+          <span class="ws__bar-icons run__tools"><span class="ic-tile ic-tile--24"><img class="ic" data-icon="selenium" src="assets/icons/selenium.svg" alt="" width="23" height="24"></span><span class="ic-tile ic-tile--24"><img class="ic ic-tall" data-icon="si:pytest" src="assets/icons/pytest.svg" alt="" width="21" height="24"></span><span class="ic-tile ic-tile--24"><img class="ic" data-icon="windows" src="assets/icons/windows.svg" alt="" width="24" height="24"></span></span>
+        </div>
+        <div class="ws__panels">
+          <div class="ws__panel" role="tabpanel" id="ws-qa" aria-labelledby="tab-qa">
+            <div class="ws__head"><span class="ic-tile ic-tile--24"><img class="ic" data-icon="github-actions" src="assets/icons/github-actions.svg" alt="" width="24" height="24"></span><span class="ws__title" data-es="Suite de CI · GitHub Actions">CI suite · GitHub Actions</span></div>
+            <div class="ws__grid">
+              <div class="ws__list">
+                <p class="ws__label" data-es="Pruebas">Test suite</p>
+                <ul class="ws__rows">
+                  <li class="ws__row"><b data-es="Registro de usuario">User registration</b><span class="ws__sub">Selenium WebDriver</span><span class="chip chip--ok" data-es="Pasó">Passed</span></li>
+                  <li class="ws__row is-on"><b data-es="Creación de pedido">Order creation</b><span class="ws__sub">Pytest</span><span class="chip chip--fail" data-es="Falló">Failed</span></li>
+                </ul>
+                <p class="ws__status is-fail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-es="Fallo en CI">CI check failed</span></p>
+              </div>
+              <div class="ws__open">
+                <p class="ws__label" data-es="Respuesta de la API de compra">Checkout API response</p>
+                <dl>
+                  <div class="kv"><dt data-es="Petición">Request</dt><dd><code>POST /api/orders</code></dd></div>
+                  <div class="kv"><dt data-es="Validación del código HTTP">HTTP status assertion</dt><dd><code>assert response.status_code == 201</code></dd></div>
+                  <div class="kv kv--pair"><dt><span data-es="Esperado">Expected</span> / <span data-es="Recibido">Received</span></dt><dd><code>HTTP 201</code><code class="is-fail">HTTP 500</code></dd></div>
+                </dl>
+                <p class="ws__note" data-es="El servidor falló al crear el pedido.">The order request returned a server error.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ws__panel" role="tabpanel" id="ws-rpa" aria-labelledby="tab-rpa" hidden>
+            <div class="ws__head"><span class="ic-tile ic-tile--24"><img class="ic" data-icon="windows" src="assets/icons/windows.svg" alt="" width="24" height="24"></span><span class="ws__title" data-es="Monitor de procesos en Windows">Windows process monitor</span></div>
+            <div class="ws__grid">
+              <div class="ws__list">
+                <p class="ws__label" data-es="Monitor de procesos">Process monitor</p>
+                <ul class="ws__rows">
+                  <li class="ws__row is-on"><b data-es="Utilidad de Windows">Desktop utility</b><span class="ws__sub"><code>WindowKiller.exe</code></span><span class="chip chip--ok" data-es="En ejecución">Running</span></li>
+                  <li class="ws__row"><b data-es="Reglas de cierre">Window rules</b><span class="ws__sub"><code>config.xml</code></span><span class="chip chip--ok" data-es="Cargadas">Loaded</span></li>
+                </ul>
+                <p class="ws__status is-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-es="El bot sigue sin intervención">Bot continues unattended</span></p>
+              </div>
+              <div class="ws__open">
+                <p class="ws__label" data-es="Registro de ventanas">Window activity log</p>
+                <dl>
+                  <div class="kv"><dt data-es="Configuración">Configuration file</dt><dd><code>config.xml</code></dd></div>
+                  <div class="kv"><dt data-es="Coincidencia">Rule match</dt><dd data-es="La ventana coincide con una regla de config.xml.">The dialog matches a rule defined in config.xml.</dd></div>
+                  <div class="kv"><dt data-es="Acción">Action</dt><dd data-es="WindowKiller.exe cierra la ventana.">WindowKiller.exe closes the dialog.</dd></div>
+                </dl>
+                <p class="ws__note" data-es="Una aplicación antigua de Windows abre una ventana modal.">A legacy Windows application opens a modal dialog box.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ws__foot">
+          <p class="ws__label" data-es="Resultados de proyectos previos">Results from previous projects</p>
+          <p data-es="He alcanzado hasta un 85 % de cobertura con pruebas automatizadas.">My test suites have reached up to 85% automated test coverage.</p>
+          <p data-es="Mis bots y scripts han ahorrado 2000 horas de trabajo manual al mes.">My bots and scripts have saved 2,000 hours of manual work per month.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="group svc-lead">
+      <div class="section-head">
+        <h2 id="services-h" data-es="Servicios de QA y RPA">QA and RPA services</h2>
+        <p data-es="Integro pruebas y bots con el software que ya usas.">I integrate tests and bots with your existing software.</p>
+      </div>
+      <div class="frame dg-frame fill">
+        <div class="dg" id="pipeline" data-diagram='{"layout":"free","alt":"Scheduled tests and bots run in parallel. A report combines the results.","ground":"none","nodes":[{"id":"run","label":"Scheduled run","icon":"ui:clock","at":[0.11,0.5],"atCompact":[0.5,0.1]},{"id":"test","label":"Test suite","icon":"playwright","sub":"Playwright","at":[0.37,0.27],"atCompact":[0.27,0.38]},{"id":"bot","label":"RPA bot","icon":"ui:bot","sub":"Power Automate","at":[0.37,0.73],"atCompact":[0.73,0.38]},{"id":"ci","label":"CI validation","icon":"github-actions","at":[0.63,0.27],"atCompact":[0.27,0.64]},{"id":"rep","label":"Execution report","icon":"ui:file-text","done":true,"at":[0.89,0.5],"atCompact":[0.5,0.9]}],"edges":[{"from":"run","to":"test","curve":"elbow"},{"from":"run","to":"bot","curve":"elbow"},{"from":"test","to":"ci"},{"from":"ci","to":"rep","curve":"elbow"},{"from":"bot","to":"rep","curve":"elbow"}]}' data-diagram-es='{"layout":"free","alt":"Las pruebas y los bots se ejecutan en paralelo. Un informe reúne los resultados.","ground":"none","nodes":[{"id":"run","label":"Tarea programada","icon":"ui:clock","at":[0.11,0.5],"atCompact":[0.5,0.1]},{"id":"test","label":"Pruebas","icon":"playwright","sub":"Playwright","at":[0.37,0.27],"atCompact":[0.27,0.38]},{"id":"bot","label":"Bot RPA","icon":"ui:bot","sub":"Power Automate","at":[0.37,0.73],"atCompact":[0.73,0.38]},{"id":"ci","label":"Control de CI","icon":"github-actions","at":[0.63,0.27],"atCompact":[0.27,0.64]},{"id":"rep","label":"Informe de ejecución","icon":"ui:file-text","done":true,"at":[0.89,0.5],"atCompact":[0.5,0.9]}],"edges":[{"from":"run","to":"test","curve":"elbow"},{"from":"run","to":"bot","curve":"elbow"},{"from":"test","to":"ci"},{"from":"ci","to":"rep","curve":"elbow"},{"from":"bot","to":"rep","curve":"elbow"}]}'></div>
+      </div>
+      </div>
+      <div class="grid svc ic-dark">
+        <article class="card m-nolift span-4">
+          <div class="svc__icons"><span class="ic-tile ic-tile--32"><img class="ic" data-icon="selenium" src="assets/icons/selenium.svg" alt="Selenium" width="31" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic ic-land" data-icon="playwright" src="assets/icons/playwright.svg" alt="Playwright" width="32" height="24"></span><span class="ic-tile ic-tile--32"><img class="ic" data-icon="logos:appium" src="assets/icons/appium.svg" alt="Appium" width="32" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic" data-icon="postman" src="assets/icons/postman.svg" alt="Postman" width="32" height="32"></span></div>
+          <h3 data-es="Pruebas automatizadas">Automated testing</h3>
+          <ul class="svc__list">
+            <li data-es="Pruebas web, móviles y de API REST">Web, mobile and REST API testing</li>
+            <li data-es="Pruebas de rendimiento con JMeter y k6">Performance tests with JMeter and k6</li>
+            <li data-es="Integración CI/CD">CI/CD integration</li>
+          </ul>
+        </article>
+        <article class="card m-nolift span-4">
+          <div class="svc__icons"><span class="ic-tile ic-tile--32"><img class="ic" data-icon="c-sharp" src="assets/icons/c-sharp.svg" alt="C#" width="29" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic" data-icon="python" src="assets/icons/python.svg" alt="Python" width="32" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic" data-icon="windows" src="assets/icons/windows.svg" alt="Windows" width="32" height="32"></span></div>
+          <h3 data-es="Automatización de procesos con RPA">Robotic process automation</h3>
+          <ul class="svc__list">
+            <li data-es="Bots para Windows en C# y Python">Windows desktop bots in C# and Python</li>
+            <li data-es="Extracción de datos de sitios web">Data extraction from websites</li>
+            <li data-es="Flujos de Excel, PDF y correo">Excel, PDF and email workflows</li>
+          </ul>
+        </article>
+        <article class="card m-nolift span-4">
+          <div class="svc__icons"><span class="ic-tile ic-tile--32"><img class="ic" data-icon="dotnet" src="assets/icons/dotnet.svg" alt=".NET" width="32" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic" data-icon="flutter" src="assets/icons/flutter.svg" alt="Flutter" width="26" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic ic-land" data-icon="docker" src="assets/icons/docker.svg" alt="Docker" width="32" height="23"></span><span class="ic-tile ic-tile--32"><img class="ic" data-icon="google-cloud" src="assets/icons/google-cloud.svg" alt="Google Cloud" width="32" height="26"></span></div>
+          <h3 data-es="Herramientas internas y API">Internal tools and APIs</h3>
+          <ul class="svc__list">
+            <li data-es="API en Python y C#">Python and C# APIs</li>
+            <li data-es="Paneles en HTML/CSS/JavaScript y apps en Flutter">HTML/CSS/JavaScript dashboards and Flutter apps</li>
+            <li data-es="Validación SQL · Docker · Google Cloud">SQL checks · Docker · Google Cloud</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-h" data-es="Proyectos en GitHub">GitHub projects</h2>
+        <p data-es="Revisa las pruebas de registro o cómo decide Window Killer qué ventanas cerrar.">Inspect the registration tests or see how Window Killer selects windows to close.</p>
+      </div>
+      <div class="grid ic-dark proj-grid">
+        <article class="card proj span-6">
+          <div class="proj__text">
+            <span class="proj__icons"><span class="ic-tile ic-tile--32"><img class="ic" data-icon="python" src="assets/icons/python.svg" alt="Python" width="32" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic" data-icon="selenium" src="assets/icons/selenium.svg" alt="Selenium" width="31" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic ic-tall" data-icon="si:pytest" src="assets/icons/pytest.svg" alt="Pytest" width="28" height="32"></span></span>
+            <h3>Automation Challenge</h3>
+            <p data-es="Selenium prueba el registro con Page Objects y datos de Faker. Pytest valida la API REST.">Selenium tests sign-up with Page Objects and Faker data. Pytest checks the REST API.</p>
+            <a class="link" href="https://github.com/AlberthRuiz/AutmationChallenge" aria-label="View code: Automation Challenge" data-aria-es="Ver código: Automation Challenge" data-es="Ver código">View code</a>
+          </div>
+          <div class="frame proj__shot" aria-hidden="true">
+            <div class="stage">
+              <div class="at-corner">
+                <div class="pm pm--run" data-ui>
+                  <p class="pm__bar"><img class="ic ic-tall" src="assets/icons/pytest.svg" alt="" width="14" height="16"><span data-es="Ejecución de pruebas">Test run</span></p>
+                  <ul class="pm__rows">
+                    <li><span><b data-es="Formulario de registro">Sign-up form</b><i>Selenium · Page Object</i></span><em class="is-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></li>
+                    <li><span><b data-es="Datos de prueba">Test data</b><i>Faker</i></span><em class="is-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></li>
+                    <li><span><b data-es="API REST">REST API</b><i>Pytest</i></span><em class="is-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card proj span-6">
+          <div class="proj__text">
+            <span class="proj__icons"><span class="ic-tile ic-tile--32"><img class="ic" data-icon="c-sharp" src="assets/icons/c-sharp.svg" alt="C#" width="29" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic" data-icon="dotnet" src="assets/icons/dotnet.svg" alt=".NET" width="32" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic" data-icon="windows" src="assets/icons/windows.svg" alt="Windows" width="32" height="32"></span></span>
+            <h3 data-es="Utilidad Window Killer">Window Killer Utility</h3>
+            <p data-es="Lee config.xml y cierra las ventanas indicadas para que los bots sigan en marcha.">Reads config.xml and closes matching pop-ups so unattended bots keep running.</p>
+            <a class="link" href="https://github.com/AlberthRuiz/miscs" aria-label="View code: Window Killer Utility" data-aria-es="Ver código: Utilidad Window Killer" data-es="Ver código">View code</a>
+          </div>
+          <div class="frame proj__shot" aria-hidden="true">
+            <div class="stage">
+              <div class="at-right">
+                <div class="pm pm--app" data-ui>
+                  <p class="pm__bar"><img class="ic" src="assets/icons/windows.svg" alt="" width="14" height="14"><span data-es="Aplicación antigua">Legacy application</span></p>
+                  <div class="pm__dialog">
+                    <p class="pm__dialog-bar"><span data-es="Aviso">Warning</span><span class="pm__x"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></p>
+                    <p class="pm__dialog-body" data-es="Ventana modal abierta">Modal dialog open</p>
+                  </div>
+                  <p class="pm__rule is-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-es="Cerrada por regla">Closed by rule</span><code>config.xml</code></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card proj span-6">
+          <div class="proj__text">
+            <span class="proj__icons"><span class="ic-tile ic-tile--32"><img class="ic ic-tall" data-icon="logos:html-5" src="assets/icons/html-5.svg" alt="HTML" width="23" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic" data-icon="logos:css" src="assets/icons/css.svg" alt="CSS" width="32" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic" data-icon="javascript" src="assets/icons/javascript.svg" alt="JavaScript" width="32" height="32"></span></span>
+            <h3 data-es="App SaveMoney">SaveMoney App</h3>
+            <p data-es="Una app de finanzas personales que funciona en el navegador.">A personal finance app that runs in the web browser.</p>
+            <a class="link" href="https://github.com/AlberthRuiz/savemoney_app" aria-label="View code: SaveMoney App" data-aria-es="Ver código: App SaveMoney" data-es="Ver código">View code</a>
+          </div>
+          <div class="frame proj__shot" aria-hidden="true">
+            <div class="stage">
+              <div class="at-rise">
+                <div class="pm pm--web" data-ui>
+                  <p class="pm__bar pm__bar--web"><i></i><i></i><i></i><span>SaveMoney</span></p>
+                  <div class="pm__web">
+                    <p class="pm__label" data-es="Saldo del mes">Monthly balance</p>
+                    <p class="pm__total">1,240.50</p>
+                    <ul class="pm__rows pm__rows--money">
+                      <li><b data-es="Ahorro">Savings</b><span class="is-ok">+200.00</span></li>
+                      <li><b data-es="Transporte">Transport</b><span>−12.00</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card proj span-6">
+          <div class="proj__text">
+            <span class="proj__icons"><span class="ic-tile ic-tile--32"><img class="ic" data-icon="flutter" src="assets/icons/flutter.svg" alt="Flutter" width="26" height="32"></span><span class="ic-tile ic-tile--32"><img class="ic" data-icon="dart" src="assets/icons/dart.svg" alt="Dart" width="32" height="32"></span></span>
+            <h3 data-es="Apps móviles en Flutter">Flutter mobile apps</h3>
+            <p data-es="Una app de dados multiplataforma y la base de una segunda app en Flutter.">A cross-platform dice app and the scaffold for a second Flutter app.</p>
+            <a class="link" href="https://github.com/AlberthRuiz/flutter_diceapp" aria-label="View code: Flutter mobile apps" data-aria-es="Ver código: Apps móviles en Flutter" data-es="Ver código">View code</a>
+          </div>
+          <div class="frame proj__shot" aria-hidden="true">
+            <div class="stage">
+              <div class="at-rise pm-phone">
+                <div class="pm pm--phone" data-ui>
+                  <div class="pm__dice"><span class="die die--5"><i></i><i></i><i></i><i></i><i></i></span><span class="die die--3"><i></i><i></i><i></i></span></div>
+                  <span class="pm__roll" data-es="Lanzar">Roll</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="stack" aria-labelledby="stack-h" style="--hm: 2" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="stack-h" data-es="Tecnología y proceso de trabajo">Technology and project process</h2>
+        <p data-es="Elijo las herramientas según la aplicación, la plataforma y tu configuración de CI/CD.">I choose tools based on the application, the platform and your existing CI/CD setup.</p>
+      </div>
+      <table class="stack">
+        <thead class="sr-only"><tr><th scope="col" data-es="Categoría">Category</th><th scope="col" data-es="Herramientas">Tool list</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-es="QA y pruebas">QA and testing</th><td><ul class="tools">
+            <li><img class="ic" data-icon="selenium" src="assets/icons/selenium.svg" alt="" width="20" height="20">Selenium WebDriver</li>
+            <li><img class="ic ic-ink" data-icon="si:robotframework" src="assets/icons/robotframework.svg" alt="" width="20" height="20">Robot Framework</li>
+            <li><img class="ic" data-icon="playwright" src="assets/icons/playwright.svg" alt="" width="20" height="20">Playwright</li>
+            <li>Serenity BDD</li>
+            <li><img class="ic" data-icon="logos:cucumber" src="assets/icons/cucumber.svg" alt="" width="20" height="20">Cucumber</li>
+            <li><img class="ic" data-icon="logos:appium" src="assets/icons/appium.svg" alt="" width="20" height="20">Appium</li>
+            <li><img class="ic" data-icon="si:pytest" src="assets/icons/pytest.svg" alt="" width="20" height="20">Pytest</li>
+            <li><img class="ic" data-icon="postman" src="assets/icons/postman.svg" alt="" width="20" height="20">Postman</li>
+            <li><img class="ic" data-icon="si:apachejmeter" src="assets/icons/apachejmeter.svg" alt="" width="20" height="20">JMeter</li>
+            <li><img class="ic" data-icon="si:k6" src="assets/icons/k6.svg" alt="" width="20" height="20">k6</li>
+          </ul></td></tr>
+          <tr><th scope="row" data-es="Automatización y RPA">Automation and RPA</th><td><ul class="tools">
+            <li><img class="ic" data-icon="python" src="assets/icons/python.svg" alt="" width="20" height="20"><span data-es="Scripts de Python">Python scripts</span></li>
+            <li><img class="ic" data-icon="c-sharp" src="assets/icons/c-sharp.svg" alt="" width="20" height="20"><span data-es="Bots de escritorio en C#">C# desktop automation</span></li>
+            <li>Blue Prism</li>
+            <li>Power Automate</li>
+            <li>Automation Anywhere</li>
+          </ul></td></tr>
+          <tr><th scope="row" data-es="Lenguajes">Languages</th><td><ul class="tools">
+            <li><img class="ic" data-icon="python" src="assets/icons/python.svg" alt="" width="20" height="20">Python</li>
+            <li><img class="ic" data-icon="c-sharp" src="assets/icons/c-sharp.svg" alt="" width="20" height="20">C#</li>
+            <li><img class="ic" data-icon="sql" src="assets/icons/sql.svg" alt="" width="20" height="20">SQL</li>
+            <li><img class="ic" data-icon="dart" src="assets/icons/dart.svg" alt="" width="20" height="20">Dart / Flutter</li>
+            <li><img class="ic" data-icon="kotlin" src="assets/icons/kotlin.svg" alt="" width="20" height="20">Kotlin</li>
+            <li><img class="ic" data-icon="java" src="assets/icons/java.svg" alt="" width="20" height="20">Java</li>
+            <li><img class="ic" data-icon="javascript" src="assets/icons/javascript.svg" alt="" width="20" height="20">JavaScript</li>
+            <li><img class="ic" data-icon="logos:html-5" src="assets/icons/html-5.svg" alt="" width="20" height="20">HTML / CSS</li>
+          </ul></td></tr>
+          <tr><th scope="row" data-es="CI/CD y nube">CI/CD and cloud</th><td><ul class="tools">
+            <li><img class="ic" data-icon="logos:git-icon" src="assets/icons/git-icon.svg" alt="" width="20" height="20">Git</li>
+            <li><img class="ic" data-icon="github-actions" src="assets/icons/github-actions.svg" alt="" width="20" height="20">GitHub Actions</li>
+            <li><img class="ic" data-icon="teamcity" src="assets/icons/teamcity.svg" alt="" width="20" height="20">TeamCity</li>
+            <li><img class="ic" data-icon="docker" src="assets/icons/docker.svg" alt="" width="20" height="20">Docker</li>
+            <li><img class="ic" data-icon="google-cloud" src="assets/icons/google-cloud.svg" alt="" width="20" height="20">Google Cloud Platform</li>
+          </ul></td></tr>
+          <tr><th scope="row" data-es="Bases de datos">Databases</th><td><ul class="tools">
+            <li>SQL Server</li>
+            <li><img class="ic" data-icon="mariadb" src="assets/icons/mariadb.svg" alt="" width="20" height="20">MariaDB</li>
+            <li><img class="ic" data-icon="sqlite" src="assets/icons/sqlite.svg" alt="" width="20" height="20">SQLite</li>
+            <li><img class="ic" data-icon="firebase" src="assets/icons/firebase.svg" alt="" width="20" height="20">Firebase</li>
+          </ul></td></tr>
+          <tr><th scope="row" data-es="Gestión de pruebas">Test management</th><td><ul class="tools">
+            <li><img class="ic" data-icon="jira" src="assets/icons/jira.svg" alt="" width="20" height="20">Jira</li>
+            <li>Zephyr</li>
+            <li><img class="ic" data-icon="si:testrail" src="assets/icons/testrail.svg" alt="" width="20" height="20">TestRail</li>
+          </ul></td></tr>
+        </tbody>
+      </table>
+      <div class="stages">
+        <h3 id="stages-h" data-es="Pasos del proyecto">Project steps</h3>
+        <ol aria-labelledby="stages-h">
+          <li><span class="step-num" aria-hidden="true">1</span><h4 data-es="Alcance">Scope</h4><p data-es="Describe los pasos manuales y el resultado esperado.">Describe the manual steps and the result you expect.</p></li>
+          <li><span class="step-num" aria-hidden="true">2</span><h4 data-es="Propuesta">Proposal</h4><p data-es="Te propongo un precio fijo o una tarifa por hora.">I propose a fixed project fee or an hourly rate.</p></li>
+          <li><span class="step-num" aria-hidden="true">3</span><h4 data-es="Entrega">Delivery</h4><p data-es="Recibes el código probado y la documentación.">You receive tested code and documentation.</p></li>
+          <li><span class="step-num" aria-hidden="true">4</span><h4 data-es="Traspaso">Handover</h4><p data-es="Explico el código a tu equipo y ofrezco soporte posterior.">I walk your team through the code and provide follow-up support.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="sec-eyebrow" data-en="What I do" data-es="Que hago">What I do</div>
-    <h2 data-en="Services" data-es="Servicios">Services</h2>
-    <p class="sec-desc" data-en="Whether you need test automation, a bot that handles repetitive work, or a developer who understands quality — I've got you covered." data-es="Ya sea que necesites automatizacion de pruebas, un bot para trabajo repetitivo, o un desarrollador que entiende la calidad — estoy listo.">Whether you need test automation, a bot that handles repetitive work, or a developer who understands quality — I've got you covered.</p>
-    <div class="svc-grid">
-      <div class="svc-card">
-        <div class="svc-num">01</div>
-        <div class="svc-title" data-en="QA Automation" data-es="QA Automation">QA Automation</div>
-        <div class="svc-desc" data-en="End-to-end test frameworks for web, mobile, and APIs. CI/CD integration so every push is validated automatically." data-es="Frameworks de pruebas end-to-end para web, mobile y APIs. Integracion CI/CD para que cada push se valide automaticamente.">End-to-end test frameworks for web, mobile, and APIs. CI/CD integration so every push is validated automatically.</div>
-        <ul class="svc-list">
-          <li>Selenium / Robot Framework / Playwright</li>
-          <li>API testing with Postman & Python</li>
-          <li>CI/CD pipeline integration (GitHub Actions, TeamCity)</li>
-          <li>Bug reports, test plans, test cases</li>
-          <li>Performance testing with JMeter / K6</li>
-        </ul>
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h" data-es="Brief de automatización">Automation project brief</h2>
+          <p class="t-lead" data-es="Escríbeme en inglés o español. Indica qué pasos quieres automatizar y qué herramientas usas.">Email me the steps you want to automate and the tools you use. You can write in English or Spanish.</p>
+          <p class="close__line" data-es="Lima, Perú · remoto en todo el mundo · respondo en 24 horas">Lima, Peru · remote worldwide · replies within 24 hours</p>
+        </div>
+        <a class="btn btn--primary" href="mailto:christiam.alberth.ruiz@gmail.com"><span data-es="Enviar brief del proyecto">Send project brief</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="svc-card">
-        <div class="svc-num">02</div>
-        <div class="svc-title" data-en="Process Automation &amp; Bots" data-es="Automatizacion de Procesos &amp; Bots">Process Automation & Bots</div>
-        <div class="svc-desc" data-en="Automate the boring stuff. From data extraction and form filling to multi-system integrations and scheduled reports." data-es="Automatiza lo tedioso. Desde extraccion de datos y llenado de formularios hasta integraciones multi-sistema y reportes programados.">Automate the boring stuff. From data extraction and form filling to multi-system integrations and scheduled reports.</div>
-        <ul class="svc-list">
-          <li>Web scraping & data extraction</li>
-          <li>Desktop process automation (C#, Python)</li>
-          <li>RPA bots (Blue Prism, Power Automate)</li>
-          <li>Excel/PDF/email automation</li>
-          <li>Custom scripts for repetitive tasks</li>
-        </ul>
+      <p class="close__word" aria-hidden="true">Christiam Mendoza</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4"><a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Christiam Mendoza</a></div>
+        <nav class="span-3 start-7 footer__col" aria-label="Footer navigation" data-aria-es="Menú del pie de página">
+          <h3 data-es="Portafolio">Portfolio</h3>
+          <ul>
+            <li><a href="#inspection" data-es="Flujos">Workflows</a></li>
+            <li><a href="#services" data-es="Servicios">Services</a></li>
+            <li><a href="#projects" data-es="Proyectos">Projects</a></li>
+            <li><a href="#stack" data-es="Tecnología">Technology</a></li>
+          </ul>
+        </nav>
+        <div class="span-3 footer__col">
+          <h3 data-es="Contacto">Contact</h3>
+          <ul>
+            <li><a href="mailto:christiam.alberth.ruiz@gmail.com">christiam.alberth.ruiz@gmail.com</a></li>
+            <li><a href="https://github.com/AlberthRuiz">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/alberthruiz">LinkedIn</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="svc-card">
-        <div class="svc-num">03</div>
-        <div class="svc-title" data-en="Development" data-es="Desarrollo">Development</div>
-        <div class="svc-desc" data-en="Full-stack capable. I can build the tool, then make sure it works. Web apps, APIs, mobile apps, and internal dashboards." data-es="Full-stack. Puedo construir la herramienta y asegurarme de que funcione. Web apps, APIs, apps moviles y dashboards internos.">Full-stack capable. I can build the tool, then make sure it works. Web apps, APIs, mobile apps, and internal dashboards.</div>
-        <ul class="svc-list">
-          <li>Python / C# backend scripts & APIs</li>
-          <li>Flutter / Dart mobile apps</li>
-          <li>HTML / CSS / JS frontend</li>
-          <li>SQL databases & data validation</li>
-          <li>GCP, Docker, Git workflows</li>
-        </ul>
+      <div class="footer__legal">
+        <span>© 2026 Christiam Mendoza<span class="sep" aria-hidden="true">·</span><span data-es="Los nombres y logotipos son marcas de sus titulares">Product names and logos are trademarks of their owners</span></span>
       </div>
     </div>
   </div>
-</section>
-
-<!-- WORK / PROJECTS -->
-<section id="projects">
-  <div class="wrap">
-    <div class="sec-eyebrow" data-en="Code samples" data-es="Codigo">Code samples</div>
-    <h2 data-en="Projects on GitHub" data-es="Proyectos en GitHub">Projects on GitHub</h2>
-    <p class="sec-desc" data-en="Real code I've written. Open source, verifiable, with documentation." data-es="Codigo real que he escrito. Open source, verificable, con documentacion.">Real code I've written. Open source, verifiable, with documentation.</p>
-    <div class="work-grid">
-
-      <div class="work-card">
-        <div class="wc-top">
-          <div class="wc-title">Automation Challenge</div>
-          <span class="wc-lang py">Python</span>
-        </div>
-        <div class="wc-desc">Full automation project with two modules: UI testing via Selenium WebDriver (user registration flows) and API testing against REST endpoints. Includes a Selenium abstraction layer, test data generation with Faker, logging, and structured output folders.</div>
-        <div class="wc-pills">
-          <span class="pill">Selenium</span>
-          <span class="pill">Pytest</span>
-          <span class="pill">API testing</span>
-          <span class="pill">Page Object</span>
-          <span class="pill">Faker</span>
-        </div>
-        <a href="https://github.com/AlberthRuiz/AutmationChallenge" target="_blank" class="wc-link" data-en="View on GitHub" data-es="Ver en GitHub">View on GitHub</a>
-      </div>
-
-      <div class="work-card">
-        <div class="wc-top">
-          <div class="wc-title">Window Killer Utility (miscs)</div>
-          <span class="wc-lang cs">C#</span>
-        </div>
-        <div class="wc-desc">Desktop automation tool in C# that automatically closes pop-up windows across multiple Windows processes. Reads a config.xml file to identify which windows to target — useful for automating legacy enterprise applications that constantly interrupt RPA workflows.</div>
-        <div class="wc-pills">
-          <span class="pill">C# .NET</span>
-          <span class="pill">Windows API</span>
-          <span class="pill">XML config</span>
-          <span class="pill">Process automation</span>
-        </div>
-        <a href="https://github.com/AlberthRuiz/miscs" target="_blank" class="wc-link" data-en="View on GitHub" data-es="Ver en GitHub">View on GitHub</a>
-      </div>
-
-      <div class="work-card">
-        <div class="wc-top">
-          <div class="wc-title">SaveMoney App</div>
-          <span class="wc-lang ht">HTML</span>
-        </div>
-        <div class="wc-desc">Personal finance web application. Frontend project showcasing ability to design and ship functional browser-based tools. Useful as a reference for clients needing lightweight web apps or internal dashboards.</div>
-        <div class="wc-pills">
-          <span class="pill">HTML / CSS</span>
-          <span class="pill">JavaScript</span>
-          <span class="pill">Web app</span>
-        </div>
-        <a href="https://github.com/AlberthRuiz/savemoney_app" target="_blank" class="wc-link" data-en="View on GitHub" data-es="Ver en GitHub">View on GitHub</a>
-      </div>
-
-      <div class="work-card">
-        <div class="wc-top">
-          <div class="wc-title">Flutter Mobile Apps</div>
-          <span class="wc-lang da">Dart</span>
-        </div>
-        <div class="wc-desc">Cross-platform mobile development with Flutter & Dart. Projects include a dice app and an initial app scaffold. Evidence of mobile development capability — relevant for clients needing mobile QA (Appium) or Flutter app development.</div>
-        <div class="wc-pills">
-          <span class="pill">Flutter</span>
-          <span class="pill">Dart</span>
-          <span class="pill">Mobile</span>
-          <span class="pill">Cross-platform</span>
-        </div>
-        <a href="https://github.com/AlberthRuiz/flutter_diceapp" target="_blank" class="wc-link" data-en="View on GitHub" data-es="Ver en GitHub">View on GitHub</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="how" id="process">
-  <div class="wrap">
-    <div class="sec-eyebrow" data-en="Process" data-es="Proceso">Process</div>
-    <h2 data-en="How we work together" data-es="Como trabajamos juntos">How we work together</h2>
-    <p class="sec-desc" data-en="Clear, simple, remote-friendly." data-es="Claro, simple, 100% remoto.">Clear, simple, remote-friendly.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="step-n">01</div>
-        <div class="step-title" data-en="You describe the problem" data-es="Describes el problema">You describe the problem</div>
-        <div class="step-desc" data-en="Tell me what needs automating, fixing, or testing. A quick call or message is enough to get started." data-es="Cuentame que necesitas automatizar, arreglar o probar. Una llamada rapida o mensaje es suficiente.">Tell me what needs automating, fixing, or testing. A quick call or message is enough to get started.</div>
-      </div>
-      <div class="step">
-        <div class="step-n">02</div>
-        <div class="step-title" data-en="I send a proposal" data-es="Envio una propuesta">I send a proposal</div>
-        <div class="step-desc" data-en="Scope, timeline, and price. Fixed-rate or hourly — whatever works for you. No surprises." data-es="Alcance, tiempo y precio. Tarifa fija o por hora — lo que te funcione. Sin sorpresas.">Scope, timeline, and price. Fixed-rate or hourly — whatever works for you. No surprises.</div>
-      </div>
-      <div class="step">
-        <div class="step-n">03</div>
-        <div class="step-title" data-en="I build &amp; deliver" data-es="Construyo y entrego">I build & deliver</div>
-        <div class="step-desc" data-en="Clean code, documented, tested. I keep you updated throughout. You get working software, not just a report." data-es="Codigo limpio, documentado, probado. Te mantengo informado. Recibes software funcional, no solo un reporte.">Clean code, documented, tested. I keep you updated throughout. You get working software, not just a report.</div>
-      </div>
-      <div class="step">
-        <div class="step-n">04</div>
-        <div class="step-title" data-en="You're covered" data-es="Estas cubierto">You're covered</div>
-        <div class="step-desc" data-en="Handover includes documentation and a walkthrough. Available for follow-up questions and future projects." data-es="La entrega incluye documentacion y un walkthrough. Disponible para preguntas y futuros proyectos.">Handover includes documentation and a walkthrough. Available for follow-up questions and future projects.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STACK -->
-<section id="stack">
-  <div class="wrap">
-    <div class="sec-eyebrow" data-en="Tech stack" data-es="Tech stack">Tech stack</div>
-    <h2 data-en="Tools &amp; technologies" data-es="Herramientas y tecnologias">Tools & technologies</h2>
-    <p class="sec-desc" data-en="Everything I use regularly — not a wish list." data-es="Todo lo que uso regularmente — no una lista de deseos.">Everything I use regularly — not a wish list.</p>
-    <table class="stack-table">
-      <tr><td>QA & Testing</td><td>Selenium, Robot Framework, Serenity BDD, Cucumber, Appium, Postman, JMeter, K6</td></tr>
-      <tr><td>Automation / RPA</td><td>Python scripts, C# desktop automation, Blue Prism, Power Automate, Automation Anywhere</td></tr>
-      <tr><td>Languages</td><td>Python, C#, SQL, Dart/Flutter, Kotlin, Java (basic), JavaScript (basic)</td></tr>
-      <tr><td>CI/CD & Cloud</td><td>Git, GitHub Actions, TeamCity, Docker, Google Cloud Platform</td></tr>
-      <tr><td>Databases</td><td>SQL Server, MariaDB, SQLite, Firebase</td></tr>
-      <tr><td>Test management</td><td>Jira, Zephyr, TestRail</td></tr>
-    </table>
-  </div>
-</section>
-
-<!-- CTA BAND -->
-<section class="cta-band">
-  <h2 data-en="Ready to automate something?" data-es="Listo para automatizar algo?">Ready to automate something?</h2>
-  <p data-en="Let's talk about your project. I respond within 24 hours." data-es="Hablemos de tu proyecto. Respondo en menos de 24 horas.">Let's talk about your project. I respond within 24 hours.</p>
-  <div class="cta-links">
-    <a href="mailto:christiam.alberth.ruiz@gmail.com" class="cta-btn cta-white" data-en="Send me an email" data-es="Enviar email">Send me an email</a>
-    <a href="https://linkedin.com/in/alberthruiz" target="_blank" class="cta-btn cta-outline-w" data-en="Connect on LinkedIn" data-es="Conectar en LinkedIn">Connect on LinkedIn</a>
-    <a href="https://github.com/AlberthRuiz" target="_blank" class="cta-btn cta-outline-w" data-en="See my GitHub" data-es="Ver mi GitHub">See my GitHub</a>
-  </div>
-</section>
-
-<!-- CONTACT DETAILS -->
-<div class="contact-row-sec" id="contact">
-  <div class="wrap">
-    <div class="cinfo">
-      <div class="cinfo-left">
-        <h3>Christiam Mendoza</h3>
-        <p data-en="QA Automation &amp; RPA Engineer — Lima, Peru — Available worldwide, 100% remote" data-es="Ingeniero QA Automation &amp; RPA — Lima, Peru — Disponible mundialmente, 100% remoto">QA Automation & RPA Engineer — Lima, Peru — Available worldwide, 100% remote</p>
-      </div>
-      <div class="cinfo-links">
-        <a href="mailto:christiam.alberth.ruiz@gmail.com" class="ci-link">christiam.alberth.ruiz@gmail.com</a>
-<a href="https://linkedin.com/in/alberthruiz" target="_blank" class="ci-link">LinkedIn</a>
-        <a href="https://github.com/AlberthRuiz" target="_blank" class="ci-link">GitHub</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<footer>
-  <p>© 2026 Christiam Mendoza</p>
-  <p data-en="Built to win clients, not to impress developers." data-es="Hecho para ganar clientes, no para impresionar desarrolladores.">Built to win clients, not to impress developers.</p>
 </footer>
 
+<!-- the language: English by default, Spanish with ?lang=es; the link flips every string, label, the head and the diagram.
+     A classic script at the end of <body>: it runs before the modules, so a Spanish page is Spanish before the hero enters -->
 <script>
-(function() {
-  /* ── Language toggle ── */
-  var lang = 'en';
-  var toggle = document.getElementById('langToggle');
-  toggle.addEventListener('click', function(e) {
-    if (e.target.tagName !== 'BUTTON' || e.target.dataset.lang === lang) return;
-    lang = e.target.dataset.lang;
-    toggle.querySelector('.active').classList.remove('active');
-    e.target.classList.add('active');
-    document.querySelectorAll('[data-' + lang + ']').forEach(function(el) {
-      el.innerHTML = el.getAttribute('data-' + lang);
-    });
-    document.documentElement.lang = lang;
+(() => {
+  const html = document.documentElement;
+  const HEAD = {
+    en: {
+      title: 'Christiam Mendoza · QA automation and RPA bots',
+      description: 'Christiam Mendoza builds automated tests for websites, mobile apps and REST APIs. He develops Windows bots and works remotely from Lima, Peru.',
+      ogTitle: 'Christiam Mendoza · QA automation and RPA bots',
+      ogDescription: 'Inspect Christiam Mendoza’s Selenium tests and Windows automation code on GitHub. Send a brief in English or Spanish.',
+      menuOpen: 'Open menu', menuClose: 'Close menu'
+    },
+    es: {
+      title: 'Christiam Mendoza · Automatización QA y bots RPA',
+      description: 'Christiam Mendoza automatiza pruebas de sitios web, apps móviles y API REST. Desarrolla bots para Windows y trabaja a distancia desde Lima, Perú.',
+      ogTitle: 'Christiam Mendoza · Automatización QA y bots RPA',
+      ogDescription: 'Revisa las pruebas con Selenium y el código para Windows de Christiam Mendoza en GitHub. Envía tu brief en inglés o español.',
+      menuOpen: 'Abrir menú', menuClose: 'Cerrar menú'
+    }
+  };
+  const texts = [...document.querySelectorAll('[data-es]')];
+  texts.forEach(el => { if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.textContent); });
+  const labels = [...document.querySelectorAll('[data-aria-es]')];
+  labels.forEach(el => { if (!el.hasAttribute('data-aria-en')) el.setAttribute('data-aria-en', el.getAttribute('aria-label') || ''); });
+  const sw = document.getElementById('langSwitch');
+  const toggle = document.querySelector('.nav__toggle');
+  const meta = (sel, v) => { const m = document.querySelector(sel); if (m) m.setAttribute('content', v); };
+  let lang = 'en';
+
+  const diagram = (l) => {
+    const el = document.getElementById('pipeline');
+    if (!el) return;
+    const spec = l === 'es' ? el.getAttribute('data-diagram-es') : (el.getAttribute('data-diagram-en') || el.getAttribute('data-diagram'));
+    if (!el.hasAttribute('data-diagram-en')) el.setAttribute('data-diagram-en', el.getAttribute('data-diagram'));
+    el.setAttribute('data-diagram', spec);
+    if (window.TPDiagram && el.querySelector('.dg-svg')) { try { window.TPDiagram.mount(el, JSON.parse(spec)); } catch (e) { /* the drawn one stays */ } }
+  };
+
+  const apply = (l) => {
+    lang = l === 'es' ? 'es' : 'en';
+    const es = lang === 'es';
+    html.lang = lang;
+    texts.forEach(el => { const v = el.getAttribute(es ? 'data-es' : 'data-en'); if (v !== null && el.textContent !== v) el.textContent = v; });
+    labels.forEach(el => el.setAttribute('aria-label', el.getAttribute(es ? 'data-aria-es' : 'data-aria-en')));
+    const h = HEAD[lang];
+    document.title = h.title;
+    meta('meta[name="description"]', h.description);
+    meta('meta[property="og:title"]', h.ogTitle);
+    meta('meta[property="og:description"]', h.ogDescription);
+    if (sw) {
+      sw.textContent = es ? 'English' : 'Español';
+      sw.setAttribute('href', es ? '?lang=en' : '?lang=es');
+      sw.setAttribute('lang', es ? 'en' : 'es');
+      sw.setAttribute('hreflang', es ? 'en' : 'es');
+      sw.setAttribute('aria-label', es ? 'Switch language to English' : 'Cambiar idioma a español');
+    }
+    if (toggle) toggle.setAttribute('aria-label', toggle.getAttribute('aria-expanded') === 'true' ? h.menuClose : h.menuOpen);
+    diagram(lang);
+  };
+
+  if (toggle) new MutationObserver(() => toggle.setAttribute('aria-label', toggle.getAttribute('aria-expanded') === 'true' ? HEAD[lang].menuClose : HEAD[lang].menuOpen))
+    .observe(toggle, { attributes: true, attributeFilter: ['aria-expanded'] });
+
+  if (sw) sw.addEventListener('click', (e) => {
+    e.preventDefault();
+    apply(lang === 'es' ? 'en' : 'es');
+    try {
+      const u = new URL(location.href);
+      if (lang === 'es') u.searchParams.set('lang', 'es'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (err) { /* the page keeps its address */ }
   });
 
-  /* ── Mobile menu ── */
-  var burger = document.getElementById('navBurger');
-  var menu = document.getElementById('mobileMenu');
-  burger.addEventListener('click', function() {
-    burger.classList.toggle('open');
-    menu.classList.toggle('open');
-    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
-  });
-  menu.querySelectorAll('a').forEach(function(a) {
-    a.addEventListener('click', function() {
-      burger.classList.remove('open');
-      menu.classList.remove('open');
-      document.body.style.overflow = '';
-    });
-  });
+  // the section on screen marks its word in the bar (aria-current="location"); the hero and the footer mark none
+  const navLinks = [...document.querySelectorAll('.nav__links a.nav__link[href^="#"]')];
+  const spied = navLinks.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const mark = () => {
+    const y = innerHeight * 0.4;
+    let on = null;
+    for (const sec of spied) { const r = sec.getBoundingClientRect(); if (r.top <= y && r.bottom > y) on = sec.id; }
+    navLinks.forEach(a => { if (a.getAttribute('href') === '#' + on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  };
+  let ticking = false;
+  addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; mark(); }); }, { passive: true });
+  addEventListener('resize', mark, { passive: true });
+  mark();
+
+  let start = 'en';
+  try { start = new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'en'; } catch (err) { /* English */ }
+  if (start === 'es') apply('es');
 })();
 </script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>
