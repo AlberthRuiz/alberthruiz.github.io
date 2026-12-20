@@ -12,7 +12,7 @@ CTOs, engineering managers, QA leads, and operations leads hiring an independent
 
 ## Product Purpose
 
-The freelance and consulting portfolio of Christiam Mendoza (`@AlberthRuiz`), based in Lima, Peru and available remotely worldwide. It exists to convert engineering and operations buyers into project briefs sent via email (`christiam.alberth.ruiz@gmail.com`) and to verify real engineering output through public GitHub repositories and LinkedIn.
+The freelance and consulting portfolio of Christiam Mendoza (`@AlberthRuiz`), based in Peru and available remotely worldwide. It exists to convert engineering and operations buyers into project briefs sent via email (`christiam.alberth.ruiz@gmail.com`) and to verify real engineering output through public GitHub repositories and LinkedIn.
 
 ## Positioning
 
@@ -41,7 +41,7 @@ A senior QA Automation, RPA, and software engineer with 10+ years of experience 
 
 ## Brand Commitments
 
-- **Name**: Christiam Mendoza (`@AlberthRuiz`) — Lima, Peru; 100% remote worldwide.
+- **Name**: Christiam Mendoza (`@AlberthRuiz`) — Peru; 100% remote worldwide.
 - **Bilingual parity**: Complete, idiomatic English (`en`) and Spanish (`es`) coverage across 100% of visible UI copy, navigation, metadata, mock workspace labels, diagram labels, project descriptions, stack table, and footer, with proper Spanish diacritics (`ñ`, accents, `¿`).
 - **Voice**: Direct, technical, grounded, senior systems-engineer register (`technical-dry`). No slogans, no hype words, no self-deprecating disclaimers (e.g., avoid `"(basic)"` labels or apologetic project notes), and no footer jokes.
 - **Primary action**: `Start a project` / `Iniciar un proyecto` opens a contact popover (copy email, Gmail web compose, mail app, LinkedIn), so contact works without a desktop mail client.
