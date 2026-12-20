@@ -51,6 +51,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 v
 img, svg { display: block; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+main:focus { outline: none; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
@@ -344,7 +345,7 @@ ul, ol { padding: 0; list-style: none; }
 
 <header class="top" id="top">
   <div class="wrap top__in">
-    <a class="brand" href="#main"><span class="mark" aria-hidden="true">CM</span>Christiam Mendoza</a>
+    <a class="brand" href="#main" data-top><span class="mark" aria-hidden="true">CM</span>Christiam Mendoza</a>
     <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:navMain">
       <span class="nav__pill" aria-hidden="true"></span>
       <a href="#about" data-i18n="navAbout">About</a>
@@ -357,7 +358,7 @@ ul, ol { padding: 0; list-style: none; }
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="wrap hero" aria-labelledby="h1">
     <div>
       <p class="status" data-in style="--d:0"><i aria-hidden="true"></i><span data-i18n="status">Available for remote projects</span></p>
@@ -563,7 +564,7 @@ ul, ol { padding: 0; list-style: none; }
     <nav aria-label="Footer" data-i18n-attr="aria-label:navFoot">
       <a href="https://github.com/AlberthRuiz" target="_blank" rel="noopener">GitHub</a>
       <a href="https://linkedin.com/in/alberthruiz" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="#top" data-i18n="backTop">Back to top</a>
+      <a href="#main" data-top data-i18n="backTop">Back to top</a>
     </nav>
     <small data-i18n="tm">Product names and logos are trademarks of their owners.</small>
   </div>
@@ -702,6 +703,14 @@ ul, ol { padding: 0; list-style: none; }
   const top = $('.top');
   const onScroll = () => top.classList.toggle('is-stuck', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Back to top: scroll the page itself (an anchor on the sticky header never moves)
+  $$('[data-top]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    $('#main').focus({ preventScroll: true });
+  }));
 
   const nav = $('.nav'), pill = $('.nav__pill');
   $$('.nav a').forEach(a => a.addEventListener('pointerenter', () => {
