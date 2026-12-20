@@ -57,12 +57,14 @@ A senior QA Automation, RPA, and software engineer with 10+ years of experience 
 - Up to `85%` automated test coverage reached.
 - `2,000` (`2K`) manual hours/month saved through automation and bots.
 - Within `24 hours` email response time.
+- `50+` public repositories: `https://api.github.com/users/AlberthRuiz` returned `public_repos: 53` on 2026-12-19. The page shows `50+` so the figure stays true as repos are added.
 
 ### Verifiable Public Repositories (exact URLs)
 1. `https://github.com/AlberthRuiz/AutmationChallenge` — Python automation project combining Selenium WebDriver UI tests (user registration flows with a Page Object abstraction layer) and REST API tests using Pytest, Faker test data generation, structured logging, and organized output folders.
 2. `https://github.com/AlberthRuiz/miscs` — **Window Killer Utility**: C# .NET Windows API desktop utility driven by `config.xml` that closes interrupting pop-up windows across Windows processes to keep legacy enterprise RPA workflows running unattended.
 3. `https://github.com/AlberthRuiz/savemoney_app` — Personal finance browser web app built with HTML, CSS, and JavaScript.
 4. `https://github.com/AlberthRuiz/flutter_diceapp` — Cross-platform mobile app built with Flutter and Dart (also supporting mobile QA workflows with Appium).
+5. `https://github.com/AlberthRuiz/reto-tecnico-serenity` — Senior QA technical challenge: 13 Cucumber scenarios (web on selenium.dev with Playwright, API on reqres.in) reported with Serenity BDD; public report at `https://alberthruiz.github.io/reto-tecnico-serenity/`. The hero terminal replays 5 of these scenarios as a sample.
 
 ### Absences (Do Not Fabricate)
 - No supplied photography, headshots, or client screenshots — use crisp live HTML engineering UI, architecture diagrams, and real full-colour tool icons.

@@ -178,9 +178,10 @@ ul, ol { padding: 0; list-style: none; }
 .work { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .card {
   position: relative; display: flex; flex-direction: column; padding: 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface);
-  transition: transform 300ms var(--ease-out), border-color 200ms ease, box-shadow 300ms var(--ease-out);
+  transition: transform 300ms var(--ease-out), border-color 200ms ease;
 }
-@media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 14px 30px -18px rgb(0 0 0 / .25); } }
+.card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 14px 30px -18px rgb(0 0 0 / .25); opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-3px); border-color: var(--line-2); } .card:hover::after { opacity: 1; } }
 .card--feat { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
 .card__meta { display: flex; align-items: center; gap: 8px; font: 400 12.5px var(--mono); color: var(--ink-2); }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, #888); }
@@ -216,7 +217,13 @@ ul, ol { padding: 0; list-style: none; }
 }
 .marquee__row { display: flex; gap: var(--gap); width: max-content; animation: slide var(--dur, 52s) linear infinite; }
 .marquee__row:nth-child(2) { animation-direction: reverse; --dur: 60s; }
-.marquee:hover .marquee__row { animation-play-state: paused; }
+.marquee:hover .marquee__row, .marquee.is-paused .marquee__row { animation-play-state: paused; }
+.mq-toggle { display: inline-flex; align-items: center; gap: 6px; height: 30px; margin-top: 10px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink-2); font: 400 12.5px var(--mono); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out); }
+.mq-toggle svg { width: 12px; height: 12px; }
+.mq-toggle .i-play, .mq-toggle.is-paused .i-pause { display: none; }
+.mq-toggle.is-paused .i-play { display: block; }
+.mq-toggle:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .mq-toggle:hover { background: var(--hover); color: var(--ink); } }
 @keyframes slide { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
 .chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; white-space: nowrap; }
 .chip img { width: 18px; height: 18px; filter: grayscale(1); opacity: .8; transition: filter 200ms ease, opacity 200ms ease; }
@@ -255,6 +262,7 @@ ul, ol { padding: 0; list-style: none; }
 .copy .i-done { opacity: 0; transform: scale(0.5); filter: blur(4px); }
 .copy.is-copied .i-copy { opacity: 0; transform: scale(0.5); filter: blur(4px); }
 .copy.is-copied .i-done { opacity: 1; transform: none; filter: none; color: var(--term-pass); }
+.copy .mono, .pop__mail .mono { -webkit-user-select: text; user-select: text; }
 
 /* popover */
 .pop {
@@ -334,7 +342,9 @@ ul, ol { padding: 0; list-style: none; }
   html { scroll-behavior: auto; }
   .js [data-in], .js [data-reveal], .js .scen li { animation: none; transition: none; opacity: 1; transform: none; filter: none; }
   .marquee__row, .caret, .t-spin { animation: none; }
-  .t-row, .t-group, .t-stat svg, .t-check path, .t-track i, .t-sum b, .steps__line i, .steps li::before, .pop, .nav__pill, .btn, .card, .more svg, .copy__icons svg, .top { transition: none; }
+  .t-row, .t-group, .t-stat svg, .t-check path, .t-track i, .t-sum b, .steps__line i, .steps li::before, .pop, .nav__pill, .btn, .card, .card::after, .more svg, .copy__icons svg, .top, .term__replay, .mq-toggle { transition: none; }
+  .term__replay:active { transform: none; }
+  .mq-toggle { display: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
 </style>
@@ -389,13 +399,13 @@ ul, ol { padding: 0; list-style: none; }
       <div class="term__body" aria-hidden="true">
         <div class="term__cmd" id="cmd"></div>
         <div class="t-group">web · selenium.dev</div>
-        <div class="t-row"><span class="t-stat"></span><span class="name">Home page loads with expected title</span><span class="time">1.8s</span></div>
-        <div class="t-row"><span class="t-stat"></span><span class="name">Unknown URL shows the 404 page</span><span class="time">1.1s</span></div>
+        <div class="t-row"><span class="t-stat"></span><span class="name" data-i18n="t1">Home page loads with expected title</span><span class="time">1.8s</span></div>
+        <div class="t-row"><span class="t-stat"></span><span class="name" data-i18n="t2">Unknown URL shows the 404 page</span><span class="time">1.1s</span></div>
         <div class="t-group">api · reqres.in</div>
-        <div class="t-row"><span class="t-stat"></span><span class="name">POST /api/users creates a user</span><span class="time">0.4s</span></div>
-        <div class="t-row"><span class="t-stat"></span><span class="name">PUT /api/users/2 updates a user</span><span class="time">0.3s</span></div>
-        <div class="t-row"><span class="t-stat"></span><span class="name">Avatar URLs answer HTTP 200</span><span class="time">0.6s</span></div>
-        <div class="t-sum" id="sum"><span class="t-track"><i id="track"></i></span><b data-i18n="termSum">13 scenarios</b></div>
+        <div class="t-row"><span class="t-stat"></span><span class="name" data-i18n="t3">POST /api/users creates a user</span><span class="time">0.4s</span></div>
+        <div class="t-row"><span class="t-stat"></span><span class="name" data-i18n="t4">PUT /api/users/2 updates a user</span><span class="time">0.3s</span></div>
+        <div class="t-row"><span class="t-stat"></span><span class="name" data-i18n="t5">Avatar URLs answer HTTP 200</span><span class="time">0.6s</span></div>
+        <div class="t-sum" id="sum"><span class="t-track"><i id="track"></i></span><b data-i18n="termSum">5 of 13 scenarios</b></div>
       </div>
       <figcaption class="term__foot"><span data-i18n="termCap">Java 21 · Serenity BDD · Cucumber · Playwright</span><a href="https://alberthruiz.github.io/reto-tecnico-serenity/" target="_blank" rel="noopener" data-i18n="liveReport">Live report</a></figcaption>
     </figure>
@@ -406,7 +416,7 @@ ul, ol { padding: 0; list-style: none; }
       <li data-reveal style="--i:0"><b class="mono">10+</b><span data-i18n="m1">years in QA and RPA</span></li>
       <li data-reveal style="--i:1"><b class="mono">85%</b><span data-i18n="m2">test coverage reached</span></li>
       <li data-reveal style="--i:2"><b class="mono">2,000 h</b><span data-i18n="m3">manual work saved per month</span></li>
-      <li data-reveal style="--i:3"><b class="mono">53</b><span data-i18n="m4">public repositories</span></li>
+      <li data-reveal style="--i:3"><b class="mono">50+</b><span data-i18n="m4">public repositories</span></li>
     </ul>
   </div>
 
@@ -511,6 +521,11 @@ ul, ol { padding: 0; list-style: none; }
       </div>
       <div style="min-width:0">
         <div class="marquee" aria-hidden="true" data-reveal id="marquee"></div>
+        <button class="mq-toggle" type="button" id="mq">
+          <svg class="i-pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg>
+          <span>Pause animation</span>
+        </button>
         <dl class="stack">
           <div data-reveal style="--i:0"><dt data-i18n="k1">QA and testing</dt><dd>Selenium WebDriver, Playwright, Robot Framework, Cucumber, Serenity BDD, Appium, Pytest, Postman, JMeter, k6</dd></div>
           <div data-reveal style="--i:1"><dt data-i18n="k2">Automation and RPA</dt><dd data-i18n="k2v">Python scripts, C# desktop bots, Power Automate, Blue Prism, Automation Anywhere</dd></div>
@@ -604,7 +619,7 @@ ul, ol { padding: 0; list-style: none; }
       status: 'Available for remote projects', role: 'QA Automation Engineer & RPA Developer',
       lead: 'I build test suites for web, mobile and REST APIs, and bots that take repetitive work off people’s desks. 10+ years in, working remotely from Lima, Peru.',
       ctaBrief: 'Start a project', seeWork: 'See my work', copyAria: 'Copy email address',
-      termLabel: 'Demo run of the Serenity BDD suite', replay: 'Replay demo run', termSum: '13 scenarios', termCap: 'Java 21 · Serenity BDD · Cucumber · Playwright', liveReport: 'Live report',
+      termLabel: 'Demo run of the Serenity BDD suite', replay: 'Replay demo run', termSum: '5 of 13 scenarios', t1: 'Home page loads with expected title', t2: 'Unknown URL shows the 404 page', t3: 'POST /api/users creates a user', t4: 'PUT /api/users/2 updates a user', t5: 'Avatar URLs answer HTTP 200', mqPause: 'Pause animation', mqPlay: 'Resume animation', termCap: 'Java 21 · Serenity BDD · Cucumber · Playwright', liveReport: 'Live report',
       metricsAria: 'Key figures', m1: 'years in QA and RPA', m2: 'test coverage reached', m3: 'manual work saved per month', m4: 'public repositories',
       aboutH: 'About',
       a1: 'I’m a <strong>QA automation engineer and RPA developer</strong> based in Lima, Peru. For more than ten years I’ve automated testing for web, mobile and REST APIs, and built bots that keep business processes running without someone watching them.',
@@ -629,7 +644,7 @@ ul, ol { padding: 0; list-style: none; }
       ctaH: 'Have something to automate?', ctaP: 'Tell me the steps and the tools you use, in English or Spanish. I reply within 24 hours.',
       backTop: 'Back to top', tm: 'Product names and logos are trademarks of their owners.',
       popH: 'Start a project', popP: 'Send me the steps you want to automate. I reply within 24 hours.',
-      copy: 'Copy', copied: 'Copied', copiedLive: 'Email address copied', gmail: 'Write in Gmail', mailApp: 'Email app', liMsg: 'Or message me on LinkedIn',
+      copy: 'Copy', copied: 'Copied', copiedLive: 'Email address copied', copyFail: 'Selected', copyFailLive: 'Could not copy automatically. The address is selected so you can copy it.', gmail: 'Write in Gmail', mailApp: 'Email app', liMsg: 'Or message me on LinkedIn',
       subj: 'Automation project', body: 'Hi Christiam,\n\nWhat I want to automate:\n\nTools and platforms we use:\n\nTimeline:\n'
     },
     es: {
@@ -641,7 +656,7 @@ ul, ol { padding: 0; list-style: none; }
       status: 'Disponible para proyectos remotos', role: 'Ingeniero de automatización QA y desarrollador RPA',
       lead: 'Creo suites de pruebas para web, móvil y API REST, y bots que quitan el trabajo repetitivo de las manos de la gente. Más de 10 años de experiencia, en remoto desde Lima, Perú.',
       ctaBrief: 'Iniciar un proyecto', seeWork: 'Ver mi trabajo', copyAria: 'Copiar correo',
-      termLabel: 'Ejecución de demostración de la suite Serenity BDD', replay: 'Repetir la ejecución', termSum: '13 escenarios', termCap: 'Java 21 · Serenity BDD · Cucumber · Playwright', liveReport: 'Ver reporte',
+      termLabel: 'Ejecución de demostración de la suite Serenity BDD', replay: 'Repetir la ejecución', termSum: '5 de 13 escenarios', t1: 'La home carga con el título esperado', t2: 'Una URL inexistente muestra la página 404', t3: 'POST /api/users crea un usuario', t4: 'PUT /api/users/2 actualiza un usuario', t5: 'Las URL de avatar responden HTTP 200', mqPause: 'Pausar animación', mqPlay: 'Reanudar animación', termCap: 'Java 21 · Serenity BDD · Cucumber · Playwright', liveReport: 'Ver reporte',
       metricsAria: 'Cifras clave', m1: 'años en QA y RPA', m2: 'de cobertura de pruebas', m3: 'de trabajo manual ahorradas al mes', m4: 'repositorios públicos',
       aboutH: 'Sobre mí',
       a1: 'Soy <strong>ingeniero de automatización QA y desarrollador RPA</strong> en Lima, Perú. Desde hace más de diez años automatizo pruebas para web, móvil y API REST, y creo bots que mantienen los procesos de negocio funcionando sin que nadie tenga que vigilarlos.',
@@ -666,7 +681,7 @@ ul, ol { padding: 0; list-style: none; }
       ctaH: '¿Tienes algo que automatizar?', ctaP: 'Cuéntame los pasos y las herramientas que usas, en español o inglés. Respondo en 24 horas.',
       backTop: 'Volver arriba', tm: 'Los nombres y logos de productos son marcas de sus propietarios.',
       popH: 'Iniciar un proyecto', popP: 'Envíame los pasos que quieres automatizar. Respondo en 24 horas.',
-      copy: 'Copiar', copied: 'Copiado', copiedLive: 'Correo copiado', gmail: 'Escribir en Gmail', mailApp: 'App de correo', liMsg: 'O escríbeme por LinkedIn',
+      copy: 'Copiar', copied: 'Copiado', copiedLive: 'Correo copiado', copyFail: 'Seleccionado', copyFailLive: 'No se pudo copiar automáticamente. El correo quedó seleccionado para que lo copies.', gmail: 'Escribir en Gmail', mailApp: 'App de correo', liMsg: 'O escríbeme por LinkedIn',
       subj: 'Proyecto de automatización', body: 'Hola Christiam:\n\nQué quiero automatizar:\n\nHerramientas y plataformas que usamos:\n\nPlazo:\n'
     }
   };
@@ -675,6 +690,15 @@ ul, ol { padding: 0; list-style: none; }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   let lang = 'en';
+
+  // Logo strip pause control (WCAG 2.2.2: moving content needs a pause)
+  let mqPaused = false;
+  function syncMq() {
+    const b = $('#mq');
+    b.classList.toggle('is-paused', mqPaused);
+    $('span', b).textContent = T[lang][mqPaused ? 'mqPlay' : 'mqPause'];
+    $('#marquee').classList.toggle('is-paused', mqPaused);
+  }
 
   function apply(l) {
     lang = l; const d = T[l];
@@ -687,6 +711,7 @@ ul, ol { padding: 0; list-style: none; }
     const b = $('#lang'); b.textContent = d.langBtn; b.setAttribute('aria-label', d.langLabel);
     $('#gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + EMAIL + '&su=' + encodeURIComponent(d.subj) + '&body=' + encodeURIComponent(d.body);
     $('#mailto').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(d.subj) + '&body=' + encodeURIComponent(d.body);
+    syncMq();
   }
   const q = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('lang'); } catch {}
@@ -731,6 +756,7 @@ ul, ol { padding: 0; list-style: none; }
   const half = Math.ceil(tools.length / 2);
   const row = list => { const h = list.map(chip).join(''); return `<div class="marquee__row">${h}${h}</div>`; };
   $('#marquee').innerHTML = row(tools.slice(0, half)) + row(tools.slice(half));
+  $('#mq').addEventListener('click', () => { mqPaused = !mqPaused; syncMq(); });
 
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
@@ -800,14 +826,32 @@ ul, ol { padding: 0; list-style: none; }
   addEventListener('resize', () => { if (pop.matches(':popover-open')) pop.hidePopover(); });
 
   const live = $('#live');
+  // Resolves true only when the text really reached the clipboard
+  async function copyText(s) {
+    try { await navigator.clipboard.writeText(s); return true; } catch {}
+    const ta = Object.assign(document.createElement('textarea'), { value: s, readOnly: true });
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.append(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    ta.remove(); return ok;
+  }
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(EMAIL); }
-    catch { const ta = Object.assign(document.createElement('textarea'), { value: EMAIL }); document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-    b.classList.add('is-copied');
-    const lbl = $('[data-copy-label]', b); if (lbl) lbl.textContent = T[lang].copied;
-    live.textContent = T[lang].copiedLive;
+    const ok = await copyText(EMAIL);
+    const lbl = $('[data-copy-label]', b);
     clearTimeout(b._t);
-    b._t = setTimeout(() => { b.classList.remove('is-copied'); if (lbl) lbl.textContent = T[lang].copy; live.textContent = ''; }, 1800);
+    if (ok) {
+      b.classList.add('is-copied');
+      if (lbl) lbl.textContent = T[lang].copied;
+      live.textContent = T[lang].copiedLive;
+    } else {
+      // Fall back to selecting the visible address so the visitor can copy it by hand
+      const addr = (b.closest('.pop__mail') || b).querySelector('.mono');
+      const sel = getSelection(), range = document.createRange();
+      range.selectNodeContents(addr); sel.removeAllRanges(); sel.addRange(range);
+      if (lbl) lbl.textContent = T[lang].copyFail;
+      live.textContent = T[lang].copyFailLive;
+    }
+    b._t = setTimeout(() => { b.classList.remove('is-copied'); if (lbl) lbl.textContent = T[lang].copy; live.textContent = ''; }, ok ? 1800 : 5000);
   }));
 })();
 </script>
